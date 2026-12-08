@@ -16,26 +16,71 @@ export const ConsentModal: React.FC<ConsentModalProps> = ({
       aria-modal="true"
       aria-labelledby="consent-title"
     >
-      <div className="relative w-full max-w-lg bg-log-bg border-2 border-lightblue text-log-text p-6 font-space-mono">
+      <div className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-log-bg border-2 border-lightblue text-log-text p-6 font-space-mono">
         <h2
           id="consent-title"
           className="font-serif text-lg uppercase text-white mb-3 tracking-wide"
         >
-          Spoiler Warning — Ship Log
+          A Note Before You Explore
         </h2>
-        <p className="text-xs leading-relaxed mb-4">
-          This interactive Archaeologist Guide contains full Ship Log entries,
-          locations, and rumor connections for{' '}
-          <span className="text-white">Outer Wilds</span> and{' '}
-          <span className="text-white">Echoes of the Eye</span>.
-        </p>
-        <p className="text-xs leading-relaxed mb-6">
-          If you have not yet completed your expedition, you can launch in{' '}
-          <span className="text-white">Spoiler-Free Mode</span> to redact all
-          titles and log entries.
+
+        <p className="text-xs leading-relaxed mb-3 text-white font-bold">
+          Outer Wilds is best experienced on your own.
         </p>
 
-        <div className="flex flex-wrap gap-3 mb-6">
+        <p className="text-xs leading-relaxed mb-3">
+          The joy of this game comes from exploration, curiosity, discovery, and
+          connecting the dots yourself. If you&apos;re just starting your
+          journey, I strongly encourage you to play without guides and
+          experience the mysteries firsthand.
+        </p>
+
+        <p className="text-xs leading-relaxed mb-3">
+          This guide is intended to help when you&apos;re stuck, not to dictate
+          how you should play.
+        </p>
+
+        <ul className="text-xs leading-relaxed mb-3 space-y-1.5 list-disc pl-5">
+          <li>
+            Use the <span className="text-white">Rumor Map</span> to keep track
+            of discoveries and connections.
+          </li>
+          <li>
+            Refer to the <span className="text-white">Progression Guide</span>{' '}
+            only when you need a hint or aren&apos;t sure where to go next.
+          </li>
+          <li className="text-white font-bold">
+            You do not need to follow the guide&apos;s order.{' '}
+            <span className="font-normal text-log-text">
+              Explore wherever your curiosity takes you.
+            </span>
+          </li>
+          <li>
+            Avoid looking up information you haven&apos;t discovered yet unless
+            you genuinely need help.
+          </li>
+        </ul>
+
+        <p className="text-xs leading-relaxed mb-3">
+          There is no single correct order to explore the solar system. Your
+          journey should be your own.
+        </p>
+
+        <p className="text-xs leading-relaxed mb-4 text-white font-bold">
+          Stay curious. Explore at your own pace. And above all, enjoy your
+          journey.
+        </p>
+
+        <p className="text-[11px] leading-relaxed mb-5 text-log-text/85 border-t border-lightblue/30 pt-3">
+          <span className="text-orange font-bold">Spoiler Warning:</span>{' '}
+          Contains full Ship Log entries for{' '}
+          <span className="text-white">Outer Wilds</span> and{' '}
+          <span className="text-white">Echoes of the Eye</span>. Launch in{' '}
+          <span className="text-white">Spoiler-Free Mode</span> to redact
+          undiscovered titles and log entries until you check them off.
+        </p>
+
+        <div className="flex flex-wrap gap-3 mb-5">
           <button
             type="button"
             onClick={onLaunchNormal}
