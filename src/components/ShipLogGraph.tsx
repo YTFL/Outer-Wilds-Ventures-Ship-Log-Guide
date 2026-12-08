@@ -1,10 +1,12 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORY_MAP } from '../data/shipLogData';
 import type {
   RumorEdge,
   SelectedDetail,
   ShipLogNode,
+  UnlockedBulletsMap,
 } from '../types/shipLog';
+import { getNodeProgress } from '../utils/shipLogProgress';
 import { NodeGlyph } from './Icons';
 
 interface ShipLogGraphProps {
@@ -16,6 +18,7 @@ interface ShipLogGraphProps {
   showLogCounts: boolean;
   spoilerFreeMode: boolean;
   selectedDetail: SelectedDetail | null;
+  unlockedBullets: UnlockedBulletsMap;
   onPan: (nextTx: number, nextTy: number) => void;
   onWheelZoom: (
     deltaY: number,
@@ -36,12 +39,16 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
   showLogCounts,
   spoilerFreeMode,
   selectedDetail,
+  unlockedBullets,
   onPan,
   onWheelZoom,
   onSelectNode,
   onSelectRumor,
 }) => {
   const svgRef = useRef<SVGSVGElement>(null);
+  const transformGroupRef = useRef<SVGGElement>(null);
+  const rafRef = useRef<number | null>(null);
+  const liveTransformRef = useRef({ scale, tx, ty });
   const dragRef = useRef<{
     active: boolean;
     startX: number;
@@ -53,7 +60,28 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [isPanning, setIsPanning] = useState(false);
 
-  const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+  const nodeMap = useMemo(
+    () => new Map(nodes.map((n) => [n.id, n])),
+    [nodes]
+  );
+
+  useEffect(() => {
+    liveTransformRef.current = { scale, tx, ty };
+    if (transformGroupRef.current) {
+      transformGroupRef.current.setAttribute(
+        'transform',
+        `matrix(${scale}, 0, 0, ${scale}, ${tx}, ${ty})`
+      );
+    }
+  }, [scale, tx, ty]);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+      }
+    };
+  }, []);
 
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     if (e.button !== 0) return;
@@ -62,17 +90,29 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
       active: true,
       startX: e.clientX,
       startY: e.clientY,
-      originTx: tx,
-      originTy: ty,
+      originTx: liveTransformRef.current.tx,
+      originTy: liveTransformRef.current.ty,
     };
     setIsPanning(true);
   };
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     if (!dragRef.current.active) return;
-    const dx = e.clientX - dragRef.current.startX;
-    const dy = e.clientY - dragRef.current.startY;
-    onPan(dragRef.current.originTx + dx, dragRef.current.originTy + dy);
+    const nextTx = dragRef.current.originTx + (e.clientX - dragRef.current.startX);
+    const nextTy = dragRef.current.originTy + (e.clientY - dragRef.current.startY);
+    liveTransformRef.current.tx = nextTx;
+    liveTransformRef.current.ty = nextTy;
+
+    if (rafRef.current === null) {
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        const { scale: s, tx: x, ty: y } = liveTransformRef.current;
+        transformGroupRef.current?.setAttribute(
+          'transform',
+          `matrix(${s}, 0, 0, ${s}, ${x}, ${y})`
+        );
+      });
+    }
   };
 
   const handlePointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -82,6 +122,7 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
       if (e.currentTarget.hasPointerCapture(e.pointerId)) {
         e.currentTarget.releasePointerCapture(e.pointerId);
       }
+      onPan(liveTransformRef.current.tx, liveTransformRef.current.ty);
     }
   };
 
@@ -126,7 +167,10 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
         <rect width="100%" height="100%" fill="url(#basic-grid)" />
 
         {/* Pan/Zoom Transformed Layer */}
-        <g transform={`matrix(${scale}, 0, 0, ${scale}, ${tx}, ${ty})`}>
+        <g
+          ref={transformGroupRef}
+          transform={`matrix(${scale}, 0, 0, ${scale}, ${tx}, ${ty})`}
+        >
           {/* Rumor Edges */}
           {edges.map((edge) => {
             const fromNode = nodeMap.get(edge.from);
@@ -213,12 +257,22 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
               selectedDetail.node.id === node.id;
             const isHovered = hoveredNodeId === node.id;
             const isHighlighted = isSelected || isHovered;
+            const progress = getNodeProgress(node, unlockedBullets);
+            const hasAnyUnlocked = progress.status !== 'undiscovered';
+            const isRedacted = spoilerFreeMode && !hasAnyUnlocked;
 
-            const bgColor = spoilerFreeMode
+            const bgColor = isRedacted
               ? isHighlighted
                 ? '#52534f'
                 : '#7f807a'
               : cat.baseColor;
+
+            const statusOutline =
+              progress.status === 'complete'
+                ? '2px solid #68ffac'
+                : progress.status === 'partial'
+                  ? '2px solid #ff7d24'
+                  : '1px solid rgba(255,255,255,0.12)';
 
             return (
               <g
@@ -233,6 +287,8 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                   <div
                     role="button"
                     tabIndex={0}
+                    data-node-id={node.id}
+                    data-node-status={progress.status}
                     onPointerDown={(e) => e.stopPropagation()}
                     onMouseEnter={() => setHoveredNodeId(node.id)}
                     onMouseLeave={() => setHoveredNodeId(null)}
@@ -246,20 +302,38 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                         onSelectNode(node);
                       }
                     }}
-                    className={`w-full h-full flex flex-col cursor-pointer select-none transition-all text-white ${
-                      isHighlighted ? 'brightness-65' : ''
+                    className={`relative w-full h-full flex flex-col cursor-pointer select-none text-white ${
+                      isHighlighted
+                        ? 'brightness-110'
+                        : !hasAnyUnlocked
+                          ? 'opacity-75'
+                          : ''
                     }`}
                     style={{
                       padding: '2px',
                       backgroundColor: bgColor,
                       color: '#ffffff',
+                      outline: statusOutline,
                     }}
                   >
+                    {progress.status !== 'undiscovered' && (
+                      <span
+                        className={`absolute -top-2 -right-2 z-20 px-1 py-0.5 text-[9px] font-space-mono font-bold leading-none border border-page-bg shadow ${
+                          progress.status === 'complete'
+                            ? 'bg-card-green-hover text-page-bg'
+                            : 'bg-orange text-page-bg'
+                        }`}
+                      >
+                        {progress.status === 'complete'
+                          ? '✓'
+                          : `${progress.unlockedCount}/${progress.totalCount}`}
+                      </span>
+                    )}
                     {/* Card Title (top) */}
                     <div className="flex-1 flex items-center justify-center px-1">
                       <h1
                         className={`text-center font-bold leading-tight card-title-render ${
-                          spoilerFreeMode
+                          isRedacted
                             ? 'font-flow-block'
                             : 'font-space-mono'
                         }`}
@@ -279,12 +353,12 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                         width: 106,
                         height: 106,
                         backgroundImage:
-                          !spoilerFreeMode && node.imageUrl
+                          !isRedacted && node.imageUrl
                             ? `url("${node.imageUrl}")`
                             : undefined,
                       }}
                     >
-                      {!spoilerFreeMode && !node.imageUrl && (
+                      {!isRedacted && !node.imageUrl && (
                         <NodeGlyph
                           type={node.glyph}
                           accentColor={

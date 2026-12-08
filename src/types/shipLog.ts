@@ -56,3 +56,22 @@ export interface RumorEdge {
 export type SelectedDetail =
   | { kind: 'node'; node: ShipLogNode }
   | { kind: 'rumor'; edge: RumorEdge; fromTitle: string; toTitle: string };
+
+export type ProgressionTab = 'base' | 'dlc';
+
+export type AppViewTab = 'map' | ProgressionTab;
+
+export interface ProgressionStep {
+  stepId: string;
+  tab: ProgressionTab;
+  act: number;
+  actTitle: string;
+  nodeId: string;
+  stepTitle: string;
+  timingTag?: string;
+  specificBulletsUnlocked: number[];
+  prerequisites: string[];
+  actionableInstructions: string;
+}
+
+export type UnlockedBulletsMap = Record<string, number[]>;
