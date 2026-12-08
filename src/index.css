@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page-bg: #02101b;
+  --color-log-bg: #06101a;
+  --color-paper: #f4eadb;
+  --color-darkblue: #292c54;
+  --color-orange: #ff7d24;
+  --color-log-text: #cfcfd1;
+  --color-lightblue: #5878b6;
+
+  --color-card-green: #388a5d;
+  --color-card-green-hover: #68ffac;
+  --color-card-green-text: #0d2527;
+
+  --color-card-purple: #4f3a8d;
+  --color-card-purple-hover: #9068ff;
+  --color-card-purple-text: #161c31;
+
+  --color-card-red: #b44a4a;
+  --color-card-red-hover: #ff6868;
+  --color-card-red-text: #3b1e23;
+
+  --color-card-orange: #b4764a;
+  --color-card-orange-hover: #ffa768;
+  --color-card-orange-text: #3e2f31;
+
+  --color-card-blue: #1d4a94;
+  --color-card-blue-hover: #3280ff;
+  --color-card-blue-text: #3e2f31;
+
+  --color-card-grey: #7f807a;
+  --color-card-grey-hover: #e2e4da;
+  --color-card-grey-text: #1b242b;
+
+  --font-serif: "ITC Serif Gothic Std", "Syne", serif;
+  --font-space-mono: "Space Mono", monospace;
+  --font-flow-block: "Flow Block", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    font-variant-ligatures: none;
+    background-color: var(--color-page-bg);
+    color: var(--color-log-text);
+  }
+}
+
+.scrollbar-off {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-off::-webkit-scrollbar {
+  display: none;
+}
+
+.backdrop-blur-modal {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+@supports (backdrop-filter: blur(0.5em)) {
+  .backdrop-blur-modal {
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(0.5em);
+  }
+}
+
+.loggo ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.loggo ul li {
+  line-height: 1.25em;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.loggo ul li::before {
+  content: "— ";
+  color: var(--color-lightblue);
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+.card-count-stroke {
+  -webkit-text-stroke: 1px #000000;
+}
+
+.card-pixel-art {
+  image-rendering: pixelated;
+}
+
+.card-title-render {
+  text-rendering: optimizeSpeed;
+}
