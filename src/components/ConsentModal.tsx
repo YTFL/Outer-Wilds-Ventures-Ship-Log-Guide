@@ -16,7 +16,7 @@ export const ConsentModal: React.FC<ConsentModalProps> = ({
       aria-modal="true"
       aria-labelledby="consent-title"
     >
-      <div className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-log-bg border-2 border-lightblue text-log-text p-6 font-space-mono">
+      <div className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto scrollbar-off bg-log-bg border-2 border-lightblue text-log-text p-6 font-space-mono">
         <h2
           id="consent-title"
           className="font-serif text-lg uppercase text-white mb-3 tracking-wide"
@@ -99,7 +99,7 @@ export const ConsentModal: React.FC<ConsentModalProps> = ({
 
         <div className="flex items-end justify-between gap-4 border-t border-lightblue/30 pt-4">
           <img
-            src="/assets/consent-xYUHOZ_V.svg"
+            src="/assets/consent.svg"
             alt="Outer Wilds Logs Mascot"
             className="w-20 h-20 flex-shrink-0 object-contain"
           />

@@ -64,7 +64,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 2,
     "entryCount": 5,
-    "imageUrl": "/assets/TT_TIME_LOOP_DEVICE-e72G7z37.jpg",
+    "imageUrl": "/assets/quantum-moon-0.jpg",
     "glyph": "ash-twin",
     "entries": [
       "A hollowed-out chamber inside Ash Twin. The energy cables from the surface are plugged into a protective casing at the center of the planet.",
@@ -104,7 +104,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 2,
     "entryCount": 4,
-    "imageUrl": "/assets/COMET_INTERIOR-TGgTc7Hc.jpg",
+    "imageUrl": "/assets/the-stranger-3.jpg",
     "glyph": "comet",
     "entries": [
       "I found the two missing members of the Nomai shuttle crew near a large ruptured stone that looks like it exploded from the inside.",
@@ -125,7 +125,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 2,
     "entryCount": 6,
-    "imageUrl": "/assets/DB_VESSEL-Ufopu0Rk.jpg",
+    "imageUrl": "/assets/the-vessel-5.jpg",
     "glyph": "vessel",
     "entries": [
       "I found the derelict Nomai Vessel deep within Dark Bramble.",
@@ -148,7 +148,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/BH_GRAVITY_CANNON-88jN9dGO.jpg",
+    "imageUrl": "/assets/gravity-cannon-6.jpg",
     "glyph": "cannon",
     "entries": [
       "A huge cylindrical structure that generates a strong upward gravity field.",
@@ -167,7 +167,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 166.5,
     "cardScale": 1,
     "entryCount": 4,
-    "imageUrl": "/assets/GD_QUANTUM_TOWER-aD0vOLs9.jpg",
+    "imageUrl": "/assets/tower-of-quantum-trials-7.jpg",
     "glyph": "observatory",
     "entries": [
       "This tower held knowledge a Nomai needed to make his or her first quantum journey.",
@@ -188,7 +188,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 166.5,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/BH_QUANTUM_RESEARCH_TOWER-r9OPRQzM.jpg",
+    "imageUrl": "/assets/tower-of-quantum-knowledge-8.jpg",
     "glyph": "observatory",
     "entries": [
       "The Nomai built a shrine on the Quantum Moon to aid in the pilgrimage to its sixth location. \"Remember this final rule: To explore the sixth location, the shrine must be on the moon’s north pole.\"",
@@ -208,7 +208,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 1,
-    "imageUrl": "/assets/TM_NORTH_POLE-IDZTcy6a.jpg",
+    "imageUrl": "/assets/lunar-lookout-9.jpg",
     "glyph": "observatory",
     "entries": [
       "A lookout platform with a spectacular view of the solar system. Esker uses their signalscope here to keep tabs on the other travelers."
@@ -226,7 +226,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 1,
-    "imageUrl": "/assets/TM_ESKER-Cz3a9Sdv.jpg",
+    "imageUrl": "/assets/esker-s-camp-10.jpg",
     "glyph": "planet",
     "entries": [
       "Esker is growing a crop of trees at their camp. They seemed to be doing ok, but they’ve probably been alone on the moon for too long."
@@ -244,7 +244,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/TH_IMPACT_CRATER-6mDnTbCr.jpg",
+    "imageUrl": "/assets/dark-bramble-seed-11.jpg",
     "glyph": "planet",
     "entries": [
       "A seed from Dark Bramble crashed here and has already taken root. Tektite wants to use a scout launcher to get a look at what's inside.",
@@ -264,7 +264,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/BH_RIEBECK-hnxg9bM3.jpg",
+    "imageUrl": "/assets/riebeck-s-camp-12.jpg",
     "glyph": "planet",
     "entries": [
       "Riebeck has set up camp at the bottom of the Crossroads. Their excitement at being surrounded by so much Nomai history is matched only by their terror of the black hole.",
@@ -283,7 +283,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/TH_QUANTUM_SHARD-Dc3tGdrL.jpg",
+    "imageUrl": "/assets/quantum-grove-13.jpg",
     "glyph": "quantum",
     "entries": [
       "There is a strange rock shard in this grove that moves when I’m not watching. It emits a signal on the Quantum Fluctuations frequency.",
@@ -321,7 +321,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/BH_WARP_RECEIVER-lNyM20ie.jpg",
+    "imageUrl": "/assets/quantum-caves-14.jpg",
     "glyph": "planet",
     "entries": [
       "The north pole of Brittle Hollow is covered in snow and ice. There is a uniquely shaped Nomai ruin on the surface.",
@@ -340,7 +340,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/TM_EYE_LOCATOR-Wq9IncA0.jpg",
+    "imageUrl": "/assets/eye-signal-locator-16.jpg",
     "glyph": "eye",
     "entries": [
       "A Nomai device created to pinpoint the sources of distant signals.",
@@ -359,7 +359,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/CT_QUANTUM_MOON_LOCATOR-8U5_g_qs.jpg",
+    "imageUrl": "/assets/quantum-moon-locator-17.jpg",
     "glyph": "quantum",
     "entries": [
       "A Nomai device created to track the Quantum Moon's location.",
@@ -379,7 +379,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/TH_VILLAGE-VoBiOHgy.jpg",
+    "imageUrl": "/assets/village-18.jpg",
     "glyph": "planet",
     "entries": [
       "The one and only Hearthian village, as well as the main source of explosions on this planet.",
@@ -399,7 +399,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 4,
-    "imageUrl": "/assets/BH_OBSERVATORY-H12eXcGv.jpg",
+    "imageUrl": "/assets/southern-observatory-19.jpg",
     "glyph": "observatory",
     "entries": [
       "The new, more sensitive locator the Nomai built in this observatory was unable to detect any trace of the Eye's signal.",
@@ -420,7 +420,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/CT_LAKEBED_CAVERN-DTni-FxE.jpg",
+    "imageUrl": "/assets/lakebed-cave-20.jpg",
     "glyph": "quantum",
     "entries": [
       "A Nomai named Coleus was standing on the wandering rock when another Nomai's lantern died. When they relit the lantern, Coleus and the rock were both gone.",
@@ -440,7 +440,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 4,
-    "imageUrl": "/assets/WHITE_HOLE_STATION-esdUKL5C.jpg",
+    "imageUrl": "/assets/white-hole-station-21.jpg",
     "glyph": "ash-twin",
     "entries": [
       "Every Nomai warp tower is tuned to a specific astral body.",
@@ -481,7 +481,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/DB_FELDSPAR-rD7WVaw7.jpg",
+    "imageUrl": "/assets/high-energy-lab-22.jpg",
     "glyph": "cannon",
     "entries": [
       "Feldspar is alive! They crashed their ship and is now camping inside a huge anglerfish skeleton.",
@@ -501,7 +501,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 4,
-    "imageUrl": "/assets/GD_GABBRO_ISLAND-LyzoewfH.jpg",
+    "imageUrl": "/assets/gabbro-s-island-24.jpg",
     "glyph": "planet",
     "entries": [
       "Gabbro is lounging in a hammock near the island’s shore.",
@@ -522,7 +522,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/GD_STATUE_ISLAND-Q1kBDiut.jpg",
+    "imageUrl": "/assets/statue-island-25.jpg",
     "glyph": "ash-twin",
     "entries": [
       "This island must be where the Nomai created statues like the one in our observatory.",
@@ -541,7 +541,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/DB_FROZEN_JELLYFISH-Xqe1BDEm.jpg",
+    "imageUrl": "/assets/frozen-jellyfish-26.jpg",
     "glyph": "cannon",
     "entries": [
       "Feldspar documented their attempts to eat this enormous jellyfish frozen in the ice. The outside was all rubbery and tough, possibly because it insulates the jellyfish’s insides from getting zapped by electricity.",
@@ -561,7 +561,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/GD_CONSTRUCTION_YARD-lDU7zD_6.jpg",
+    "imageUrl": "/assets/construction-yard-27.jpg",
     "glyph": "cannon",
     "entries": [
       "This island is where the Nomai built the Orbital Probe Cannon.",
@@ -581,7 +581,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 4,
-    "imageUrl": "/assets/S_SUNSTATION-U8eJn4q9.jpg",
+    "imageUrl": "/assets/sun-station-28.jpg",
     "glyph": "ash-twin",
     "entries": [
       "The Sun Station was designed to make the sun go supernova.",
@@ -602,7 +602,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/TT_WARP_TOWERS-6FX_fVuS.jpg",
+    "imageUrl": "/assets/ash-twin-towers-29.jpg",
     "glyph": "observatory",
     "entries": [
       "Several large Nomai towers form a ring around Ash Twin's equator.",
@@ -621,7 +621,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 1,
-    "imageUrl": "/assets/GD_BRAMBLE_ISLAND-FlWGg9KQ.jpg",
+    "imageUrl": "/assets/bramble-island-30.jpg",
     "glyph": "cannon",
     "entries": [
       "An island of thorny vines and what appears to be a frozen jellyfish. It looks like Feldspar camped here before heading off to Dark Bramble."
@@ -658,7 +658,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/CT_SUNLESS_CITY-UxMm_JWj.jpg",
+    "imageUrl": "/assets/ocean-depths-31.jpg",
     "glyph": "planet",
     "entries": [
       "A Nomai city built into the walls of a huge underground cavern. The city is divided vertically into four districts.",
@@ -678,7 +678,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 5,
-    "imageUrl": "/assets/BH_BLACK_HOLE_FORGE-1SDsy3k-.jpg",
+    "imageUrl": "/assets/black-hole-forge-33.jpg",
     "glyph": "ash-twin",
     "entries": [
       "A warp tower's alignment point is not its warp receiver. Rather, a warp tower always aligns with the center of its corresponding astral body.",
@@ -700,7 +700,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/TH_NOMAI_MINE-w6HKKWJl.jpg",
+    "imageUrl": "/assets/nomai-mines-34.jpg",
     "glyph": "ash-twin",
     "entries": [
       "The Nomai mined ore from this site to craft a protective shell designed to physically seal off the central chamber inside Ash Twin.",
@@ -720,7 +720,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/VM_VOLCANO-Ep2JtedZ.jpg",
+    "imageUrl": "/assets/volcanic-testing-site-35.jpg",
     "glyph": "ash-twin",
     "entries": [
       "Ore samples from the Nomai Mines on Timber Hearth were sent to this volcano for durability testing.",
@@ -762,7 +762,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/CT_ANGLERFISH_FOSSIL-0cWsyA3B.jpg",
+    "imageUrl": "/assets/chert-s-camp-36.jpg",
     "glyph": "vessel",
     "entries": [
       "Nomai children used to play a game here. One player was the anglerfish and wore a blindfold. The rest of the children (the littlefish) lined up against one wall. When the anglerfish said go, the littlefish had to sneak across to the other side.",
@@ -782,7 +782,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 1,
-    "imageUrl": "/assets/TH_RADIO_TOWER-6MlAL9QB.jpg",
+    "imageUrl": "/assets/radio-tower-38.jpg",
     "glyph": "observatory",
     "entries": [
       "A radio tower designed to receive photos taken by the deep space satellite. There are several photos of the entire solar system hanging on the walls. Hornfels noticed something strange in one of the photos, but concluded equipment malfunction was the only sensible explanation."
@@ -800,7 +800,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/CT_ESCAPE_POD-4LZSB_jh.jpg",
+    "imageUrl": "/assets/escape-pod-2-39.jpg",
     "glyph": "vessel",
     "entries": [
       "One of three Nomai escape pods that crashed in our solar system.",
@@ -819,7 +819,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/IP_ZONE_4-mDxkpzL0.jpg",
+    "imageUrl": "/assets/reservoir-40.jpg",
     "glyph": "stranger",
     "entries": [
       "An enormous reservoir with wooden piers and buildings on both shores.",
@@ -839,7 +839,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 4,
-    "imageUrl": "/assets/BH_HANGING_CITY-SM_-fK3j.jpg",
+    "imageUrl": "/assets/the-hanging-city-41.jpg",
     "glyph": "planet",
     "entries": [
       "A Nomai city suspended beneath Brittle Hollow's northern glacier. The city is divided vertically into four districts.",
@@ -860,7 +860,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 4,
-    "imageUrl": "/assets/BH_OLD_SETTLEMENT-lhzrq4d3.jpg",
+    "imageUrl": "/assets/old-settlement-42.jpg",
     "glyph": "vessel",
     "entries": [
       "The Nomai constructed a temporary settlement beneath their crashed escape pod.",
@@ -881,7 +881,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/CT_GRAVITY_CANNON-Y4Bypljv.jpg",
+    "imageUrl": "/assets/gravity-cannon-43.jpg",
     "glyph": "cannon",
     "entries": [
       "A huge cylindrical structure that generates a strong upward gravity field.",
@@ -900,7 +900,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/BH_ESCAPE_POD-iuzooeMM.jpg",
+    "imageUrl": "/assets/escape-pod-1-44.jpg",
     "glyph": "vessel",
     "entries": [
       "One of three Nomai escape pods that crashed in our solar system.",
@@ -938,7 +938,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 4,
-    "imageUrl": "/assets/COMET_SHUTTLE-FAMRpqmh.jpg",
+    "imageUrl": "/assets/submerged-structure-45.jpg",
     "glyph": "comet",
     "entries": [
       "I found a Nomai shuttle almost completely encased in ice.",
@@ -979,7 +979,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/IP_ZONE_1-HrjANrxB.jpg",
+    "imageUrl": "/assets/escape-pod-3-47.jpg",
     "glyph": "stranger",
     "entries": [
       "A low-lying region near the entrance to the Stranger. There are wooden buildings along the banks of the river.",
@@ -998,7 +998,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 1,
-    "imageUrl": "/assets/IP_ZONE_3-Hmk7fjbF.jpg",
+    "imageUrl": "/assets/hidden-gorge-49.jpg",
     "glyph": "stranger",
     "entries": [
       "A narrow gorge along the rightmost branch of the river. There are dwellings built into both cliff faces high above."
@@ -1016,7 +1016,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 4,
-    "imageUrl": "/assets/IP_ZONE_3_LAB-PEWCSn2-.jpg",
+    "imageUrl": "/assets/abandoned-temple-50.jpg",
     "glyph": "stranger",
     "entries": [
       "An abandoned temple marked with the symbol of a burning slide reel. It can be accessed from a passage in the Hidden Gorge.",
@@ -1037,7 +1037,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 4,
-    "imageUrl": "/assets/DB_NOMAI_GRAVE-9e8ezQ7E.jpg",
+    "imageUrl": "/assets/nomai-grave-51.jpg",
     "glyph": "vessel",
     "entries": [
       "The survivors from Escape Pod 3 followed one of the two Vessel beacons to a small Dark Bramble seed, where they could go no further.",
@@ -1058,7 +1058,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/IP_ZONE_2_LIGHTHOUSE-DeHBsPjI.jpg",
+    "imageUrl": "/assets/island-tower-52.jpg",
     "glyph": "observatory",
     "entries": [
       "A tower that sits atop one of the Cinder Isles. The upper floors can only be reached from a second entrance at the back of the tower.",
@@ -1077,7 +1077,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/IP_ZONE_2-87RPbgDU.jpg",
+    "imageUrl": "/assets/cinder-isles-53.jpg",
     "glyph": "stranger",
     "entries": [
       "A pair of small rocky islands connected by a village of stilt houses.",
@@ -1096,7 +1096,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 3,
-    "imageUrl": "/assets/IP_DREAM_ZONE_1-RoShqlEZ.jpg",
+    "imageUrl": "/assets/shrouded-woodlands-54.jpg",
     "glyph": "stranger",
     "entries": [
       "A dense forest along the banks of a river.",
@@ -1116,7 +1116,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 2,
-    "imageUrl": "/assets/IP_DREAM_ZONE_3-fTiHpZ9f.jpg",
+    "imageUrl": "/assets/endless-canyon-55.jpg",
     "glyph": "stranger",
     "entries": [
       "A massive canyon that stretches into the distance. A candlelit lodge is built into the far cliff face.",
@@ -1135,7 +1135,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 1,
     "entryCount": 4,
-    "imageUrl": "/assets/IP_DREAM_ZONE_2-YisNvbNK.jpg",
+    "imageUrl": "/assets/starlit-cove-56.jpg",
     "glyph": "stranger",
     "entries": [
       "A secluded village nestled within a cove. A candlelit tower sits atop a nearby island.",
@@ -1156,7 +1156,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.8,
     "entryCount": 4,
-    "imageUrl": "/assets/QM_SHRINE-a2vAXMvn.jpg",
+    "imageUrl": "/assets/quantum-shrine-57.jpg",
     "glyph": "quantum",
     "entries": [
       "A Nomai shrine that wanders about the Quantum Moon.",
@@ -1177,7 +1177,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.8,
     "entryCount": 2,
-    "imageUrl": "/assets/QM_SHUTTLE-OO8r8pEK.jpg",
+    "imageUrl": "/assets/solanum-s-shuttle-58.jpg",
     "glyph": "comet",
     "entries": [
       "A Nomai named Solanum landed her shuttle at the Quantum Moon's south pole and prepared to make the rest of the journey on foot.",
@@ -1196,7 +1196,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.8,
     "entryCount": 6,
-    "imageUrl": "/assets/QM_SIXTH_LOCATION-D0vuCc1b.jpg",
+    "imageUrl": "/assets/sixth-location-59.jpg",
     "glyph": "quantum",
     "entries": [
       "I met a living Nomai named Solanum at the south pole!",
@@ -1219,7 +1219,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.8,
     "entryCount": 2,
-    "imageUrl": "/assets/OPC_INTACT_MODULE-C8R7kE0s.jpg",
+    "imageUrl": "/assets/control-module-60.jpg",
     "glyph": "cannon",
     "entries": [
       "The Control Module (recently) received a request from the Ash Twin Project to launch the probe. The cannon was aligned with a randomly selected probe trajectory.",
@@ -1238,7 +1238,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 166.5,
     "cardScale": 0.8,
     "entryCount": 4,
-    "imageUrl": "/assets/OPC_SUNKEN_MODULE-j9XPyC0Q.jpg",
+    "imageUrl": "/assets/probe-tracking-module-61.jpg",
     "glyph": "cannon",
     "entries": [
       "The Orbital Probe Cannon has launched millions of probes.",
@@ -1259,7 +1259,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.8,
     "entryCount": 3,
-    "imageUrl": "/assets/OPC_BROKEN_MODULE-hqCOUM4A.jpg",
+    "imageUrl": "/assets/launch-module-62.jpg",
     "glyph": "cannon",
     "entries": [
       "The Launch Module is badly damaged, but its projection pool is still intact.",
@@ -1279,7 +1279,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 3,
-    "imageUrl": "/assets/BH_QUANTUM_SHARD-mvx6u8FD.jpg",
+    "imageUrl": "/assets/quantum-shard-63.jpg",
     "glyph": "quantum",
     "entries": [
       "A strange rock shard that wanders when no one is watching. The Nomai determined this shard is the reason objects in this grove behave in a quantum manner.",
@@ -1318,7 +1318,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 2,
-    "imageUrl": "/assets/BH_TORNADO_SIMULATION-s5skGWmV.jpg",
+    "imageUrl": "/assets/zero-g-cave-64.jpg",
     "glyph": "cannon",
     "entries": [
       "Most cyclones on Giant's Deep rotate clockwise. These are the cyclones the Nomai used to send components into orbit.",
@@ -1337,7 +1337,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 166.5,
     "cardScale": 0.6,
     "entryCount": 4,
-    "imageUrl": "/assets/CT_WARP_TOWER_MAP-rZxiwbV4.jpg",
+    "imageUrl": "/assets/ash-twin-tower-designs-66.jpg",
     "glyph": "observatory",
     "entries": [
       "Designs for each of the towers on Ash Twin's equator.",
@@ -1358,7 +1358,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 3,
-    "imageUrl": "/assets/GD_STATUE_WORKSHOP-1SF2HiR9.jpg",
+    "imageUrl": "/assets/statue-workshop-67.jpg",
     "glyph": "ash-twin",
     "entries": [
       "Nomai statues were designed to pair with a single user, record their memories, and send those memories to a storage unit within the Ash Twin Project.",
@@ -1399,7 +1399,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 2,
-    "imageUrl": "/assets/IP_ZONE_4_STORY-OfQP_cgi.jpg",
+    "imageUrl": "/assets/alignment-angle-diagram-68.jpg",
     "glyph": "stranger",
     "entries": [
       "A slide reel that shows a strange vault being encased in a large metal structure and lowered underwater.",
@@ -1418,7 +1418,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 1,
-    "imageUrl": "/assets/BH_MURAL_3-5R9Xfxv2.jpg",
+    "imageUrl": "/assets/mural-panel-3-70.jpg",
     "glyph": "vessel",
     "entries": [
       "A mural of three escape pods evacuating the Nomai vessel."
@@ -1436,7 +1436,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 1,
-    "imageUrl": "/assets/BH_MURAL_2-FFR_8Zut.jpg",
+    "imageUrl": "/assets/mural-panel-2-71.jpg",
     "glyph": "vessel",
     "entries": [
       "A mural of Dark Bramble ensnaring the Nomai vessel."
@@ -1454,7 +1454,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 1,
-    "imageUrl": "/assets/BH_MURAL_1-rBpXduWk.jpg",
+    "imageUrl": "/assets/mural-panel-1-72.jpg",
     "glyph": "vessel",
     "entries": [
       "A mural of a Nomai vessel encountering a signal."
@@ -1472,7 +1472,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 3,
-    "imageUrl": "/assets/IP_ZONE_3_ENTRANCE-M9mqMDIu.jpg",
+    "imageUrl": "/assets/damaged-laboratory-73.jpg",
     "glyph": "stranger",
     "entries": [
       "A laboratory with three test chambers. The second chamber is badly damaged and can be entered through a hull breach in the side of the Stranger.",
@@ -1511,7 +1511,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 4,
-    "imageUrl": "/assets/IP_SARCOPHAGUS-nakw-rCk.jpg",
+    "imageUrl": "/assets/subterranean-lake-74.jpg",
     "glyph": "stranger",
     "entries": [
       "I met one of the Stranger's inhabitants who was imprisoned within the vault!",
@@ -1532,7 +1532,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 2,
-    "imageUrl": "/assets/IP_ZONE_1_SECRET-0BPv2Jv4.jpg",
+    "imageUrl": "/assets/slide-burning-room-76.jpg",
     "glyph": "stranger",
     "entries": [
       "A room full of burned slide reels piled next to a strange device.",
@@ -1551,7 +1551,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 2,
-    "imageUrl": "/assets/IP_ZONE_1_STORY-jmtJad4Z.jpg",
+    "imageUrl": "/assets/burned-slide-reel-77.jpg",
     "glyph": "stranger",
     "entries": [
       "A slide reel that shows the origin of the Stranger and its inhabitants.",
@@ -1570,7 +1570,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 2,
-    "imageUrl": "/assets/IP_ZONE_3_SECRET-VEed0WgR.jpg",
+    "imageUrl": "/assets/slide-burning-room-78.jpg",
     "glyph": "stranger",
     "entries": [
       "A room full of burned slide reels piled next to a strange device.",
@@ -1589,7 +1589,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 2,
-    "imageUrl": "/assets/IP_ZONE_3_STORY-B_SnSugS.jpg",
+    "imageUrl": "/assets/burned-slide-reel-79.jpg",
     "glyph": "stranger",
     "entries": [
       "A slide reel that shows the Stranger's inhabitants congregating around a strange green fire.",
@@ -1608,7 +1608,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 1,
-    "imageUrl": "/assets/IP_MAP_PROJECTION_3-U7gnh-LW.jpg",
+    "imageUrl": "/assets/map-projection-3-80.jpg",
     "glyph": "stranger",
     "entries": [
       "A projection that seems to reveal a secret location somewhere within the Stranger."
@@ -1626,7 +1626,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 1,
-    "imageUrl": "/assets/IP_MAP_PROJECTION_1--llYdG84.jpg",
+    "imageUrl": "/assets/map-projection-1-81.jpg",
     "glyph": "stranger",
     "entries": [
       "A projection that seems to reveal a secret location somewhere within the Stranger."
@@ -1644,7 +1644,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 1,
-    "imageUrl": "/assets/IP_MAP_PROJECTION_2-ggT1wpn8.jpg",
+    "imageUrl": "/assets/map-projection-2-82.jpg",
     "glyph": "stranger",
     "entries": [
       "A projection that seems to reveal a secret location somewhere within the Stranger."
@@ -1682,7 +1682,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 2,
-    "imageUrl": "/assets/IP_ZONE_2_SECRET-dJ7kH1ep.jpg",
+    "imageUrl": "/assets/symbol-room-83.jpg",
     "glyph": "stranger",
     "entries": [
       "A room full of burned slide reels piled next to a strange device.",
@@ -1701,7 +1701,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 2,
-    "imageUrl": "/assets/IP_ZONE_2_STORY-mIiJarNC.jpg",
+    "imageUrl": "/assets/burned-slide-reel-85.jpg",
     "glyph": "stranger",
     "entries": [
       "A slide reel that shows the Stranger's inhabitants analyzing an anomaly that closely resembles the Nomai symbol for the Eye of the universe.",
@@ -1720,7 +1720,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 5,
-    "imageUrl": "/assets/IP_DREAM_LIBRARY_1-5wWJjdT3.jpg",
+    "imageUrl": "/assets/forbidden-archive-86.jpg",
     "glyph": "stranger",
     "entries": [
       "A library full of intact slide reels hidden deep underground.",
@@ -1742,7 +1742,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 5,
-    "imageUrl": "/assets/IP_DREAM_LIBRARY_3-lESCAyAF.jpg",
+    "imageUrl": "/assets/forbidden-archive-87.jpg",
     "glyph": "stranger",
     "entries": [
       "A library full of intact slide reels hidden deep underground.",
@@ -1764,7 +1764,7 @@ export const SHIP_LOG_NODES: ShipLogNode[] = [
     "foHeight": 154,
     "cardScale": 0.6,
     "entryCount": 6,
-    "imageUrl": "/assets/IP_DREAM_LIBRARY_2-PD70TcOT.jpg",
+    "imageUrl": "/assets/forbidden-archive-88.jpg",
     "glyph": "stranger",
     "entries": [
       "A library full of intact slide reels hidden deep underground.",

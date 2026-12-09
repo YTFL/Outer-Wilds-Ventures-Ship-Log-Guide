@@ -46,6 +46,15 @@
     background-color: var(--color-page-bg);
     color: var(--color-log-text);
   }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .scrollbar-off {

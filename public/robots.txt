@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://outer-wilds-ventures.vercel.app/sitemap.xml

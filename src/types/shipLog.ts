@@ -61,6 +61,8 @@ export type ProgressionTab = 'base' | 'dlc';
 
 export type AppViewTab = 'map' | ProgressionTab;
 
+export type GuideOrderMode = 'acts' | 'location' | 'category';
+
 export interface ProgressionStep {
   stepId: string;
   tab: ProgressionTab;

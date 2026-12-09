@@ -137,7 +137,7 @@ export const LogDetailPanel: React.FC<LogDetailPanelProps> = ({
 
         {/* Scrollable Entries */}
         <div
-          className="overflow-auto px-4 py-3"
+          className="overflow-auto scrollbar-off px-4 py-3"
           style={{ maxHeight: '300px' }}
         >
           {isNode ? (

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CATEGORIES } from '../data/shipLogData';
 import type { AppViewTab, CategoryId } from '../types/shipLog';
 import type { TabProgressSummary } from '../utils/shipLogProgress';
@@ -31,6 +31,33 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
   onResetAll,
 }) => {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const categoriesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!categoriesOpen) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (
+        categoriesRef.current &&
+        !categoriesRef.current.contains(e.target as Node)
+      ) {
+        setCategoriesOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setCategoriesOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [categoriesOpen]);
 
   const activeCategoryCount = CATEGORIES.filter(
     (c) => visibleCategories[c.id]
@@ -57,8 +84,66 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
     },
   ];
 
+  const renderLayerControls = () => (
+    <div className="flex flex-wrap items-center gap-2 pointer-events-auto">
+      {activeTab === 'map' && (
+        <button
+          type="button"
+          onClick={onToggleLogCounts}
+          aria-pressed={showLogCounts}
+          className={`flex items-center gap-2 px-3 py-2 border-2 cursor-pointer transition-colors shadow-lg ${
+            showLogCounts
+              ? 'bg-darkblue border-orange text-white'
+              : 'bg-log-bg/95 border-lightblue text-log-text hover:text-white hover:border-orange'
+          }`}
+        >
+          <span
+            className="w-3 h-3 inline-block flex-shrink-0"
+            style={{
+              backgroundColor: showLogCounts ? '#ff7d24' : 'transparent',
+              border: '2px solid #ff7d24',
+            }}
+          />
+          <span>Entry Counts</span>
+        </button>
+      )}
+
+      <button
+        type="button"
+        onClick={onToggleSpoilerFree}
+        aria-pressed={spoilerFreeMode}
+        className={`flex items-center gap-2 px-3 py-2 border-2 cursor-pointer transition-colors shadow-lg ${
+          spoilerFreeMode
+            ? 'bg-card-grey border-white text-page-bg font-bold'
+            : 'bg-log-bg/95 border-lightblue text-log-text hover:text-white hover:border-orange'
+        }`}
+      >
+        <span
+          className="w-3 h-3 inline-block flex-shrink-0"
+          style={{
+            backgroundColor: spoilerFreeMode ? '#ffffff' : 'transparent',
+            border: '2px solid #7f807a',
+          }}
+        />
+        <span>Spoiler-Free</span>
+      </button>
+
+      {activeTab === 'map' && (
+        <button
+          type="button"
+          onClick={onResetAll}
+          className="flex items-center gap-2 px-3 py-2 bg-log-bg/95 border-2 border-lightblue text-log-text hover:text-white hover:border-card-red cursor-pointer transition-colors shadow-lg"
+        >
+          <span className="w-3 h-3 rounded-full bg-card-red inline-block flex-shrink-0" />
+          <span>Reset View</span>
+        </button>
+      )}
+    </div>
+  );
+
   return (
-    <div className="fixed top-4 left-4 right-4 z-[999] flex flex-wrap items-start justify-between gap-2.5 pointer-events-none font-space-mono text-xs">
+    <>
+      <div className="fixed top-4 left-4 right-4 z-[999] flex flex-wrap items-start justify-between gap-2.5 pointer-events-none font-space-mono text-xs">
       {/* Left: View Switcher + Map Categories */}
       <div className="flex flex-wrap items-start gap-2 pointer-events-auto">
         <nav
@@ -104,7 +189,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
         </nav>
 
         {activeTab === 'map' && (
-          <div className="relative">
+          <div ref={categoriesRef} className="relative">
             <button
               type="button"
               onClick={() => setCategoriesOpen((v) => !v)}
@@ -162,61 +247,15 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
         )}
       </div>
 
-      {/* Right: Floating Layer Controls */}
-      <div className="flex flex-wrap items-center gap-2 pointer-events-auto">
-        {activeTab === 'map' && (
-          <button
-            type="button"
-            onClick={onToggleLogCounts}
-            aria-pressed={showLogCounts}
-            className={`flex items-center gap-2 px-3 py-2 border-2 cursor-pointer transition-colors shadow-lg ${
-              showLogCounts
-                ? 'bg-darkblue border-orange text-white'
-                : 'bg-log-bg/95 border-lightblue text-log-text hover:text-white hover:border-orange'
-            }`}
-          >
-            <span
-              className="w-3 h-3 inline-block flex-shrink-0"
-              style={{
-                backgroundColor: showLogCounts ? '#ff7d24' : 'transparent',
-                border: '2px solid #ff7d24',
-              }}
-            />
-            <span>Entry Counts</span>
-          </button>
-        )}
-
-        <button
-          type="button"
-          onClick={onToggleSpoilerFree}
-          aria-pressed={spoilerFreeMode}
-          className={`flex items-center gap-2 px-3 py-2 border-2 cursor-pointer transition-colors shadow-lg ${
-            spoilerFreeMode
-              ? 'bg-card-grey border-white text-page-bg font-bold'
-              : 'bg-log-bg/95 border-lightblue text-log-text hover:text-white hover:border-orange'
-          }`}
-        >
-          <span
-            className="w-3 h-3 inline-block flex-shrink-0"
-            style={{
-              backgroundColor: spoilerFreeMode ? '#ffffff' : 'transparent',
-              border: '2px solid #7f807a',
-            }}
-          />
-          <span>Spoiler-Free</span>
-        </button>
-
-        {activeTab === 'map' && (
-          <button
-            type="button"
-            onClick={onResetAll}
-            className="flex items-center gap-2 px-3 py-2 bg-log-bg/95 border-2 border-lightblue text-log-text hover:text-white hover:border-card-red cursor-pointer transition-colors shadow-lg"
-          >
-            <span className="w-3 h-3 rounded-full bg-card-red inline-block flex-shrink-0" />
-            <span>Reset View</span>
-          </button>
-        )}
+        {/* Right: Floating Layer Controls (Top on Guide tabs, Bottom on Rumor Map) */}
+        {activeTab !== 'map' && renderLayerControls()}
       </div>
-    </div>
+
+      {activeTab === 'map' && (
+        <div className="fixed bottom-4 left-4 right-4 z-20 flex flex-wrap items-center justify-end gap-2 pointer-events-none font-space-mono text-xs">
+          {renderLayerControls()}
+        </div>
+      )}
+    </>
   );
 };

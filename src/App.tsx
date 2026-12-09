@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { ConsentModal } from './components/ConsentModal';
 import { FloatingControls } from './components/FloatingControls';
 import { LogDetailPanel } from './components/LogDetailPanel';
+import { MobileNotice } from './components/MobileNotice';
 import { ProgressionGuide } from './components/ProgressionGuide';
 import { ShipLogGraph } from './components/ShipLogGraph';
 import { RUMOR_EDGES, SHIP_LOG_NODES } from './data/shipLogData';
@@ -22,12 +23,14 @@ export function App() {
   const {
     consentDismissed,
     activeTab,
+    guideOrderMode,
     visibleCategories,
     showLogCounts,
     spoilerFreeMode,
     unlockedBullets,
     setConsentDismissed,
     setActiveTab,
+    setGuideOrderMode,
     toggleCategory,
     ensureCategoryVisible,
     toggleLogCounts,
@@ -155,6 +158,7 @@ export function App() {
 
   return (
     <>
+      <MobileNotice />
       {!consentDismissed && (
         <ConsentModal
           onLaunchNormal={() => {
@@ -218,9 +222,11 @@ export function App() {
         ) : (
           <ProgressionGuide
             tab={activeTab}
+            orderMode={guideOrderMode}
             unlockedBullets={unlockedBullets}
             spoilerFreeMode={spoilerFreeMode}
             focusedNodeId={focusedGuideNodeId}
+            onChangeOrderMode={setGuideOrderMode}
             onClearFocusedNode={clearFocusedNode}
             onToggleStep={handleToggleStep}
             onToggleBullet={handleToggleBullet}

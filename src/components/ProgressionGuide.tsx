@@ -1,10 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  BASE_LOCATION_GROUPS,
+  DLC_LOCATION_GROUPS,
+  getLocationGroupForNode,
+} from '../data/locationGroups';
+import {
   BASE_GAME_PROGRESSION,
   DLC_PROGRESSION,
 } from '../data/progressionData';
-import { CATEGORY_MAP, SHIP_LOG_NODES } from '../data/shipLogData';
+import { CATEGORIES, CATEGORY_MAP, SHIP_LOG_NODES } from '../data/shipLogData';
 import type {
+  GuideOrderMode,
   ProgressionStep,
   ProgressionTab,
   ShipLogNode,
@@ -18,9 +24,11 @@ import {
 
 interface ProgressionGuideProps {
   tab: ProgressionTab;
+  orderMode: GuideOrderMode;
   unlockedBullets: UnlockedBulletsMap;
   spoilerFreeMode: boolean;
   focusedNodeId: string | null;
+  onChangeOrderMode: (mode: GuideOrderMode) => void;
   onClearFocusedNode: () => void;
   onToggleStep: (step: ProgressionStep) => void;
   onToggleBullet: (nodeId: string, bulletIndex: number) => void;
@@ -30,11 +38,19 @@ interface ProgressionGuideProps {
 
 type StepFilter = 'all' | 'remaining' | 'completed';
 
+const ORDER_MODE_OPTIONS: { id: GuideOrderMode; label: string }[] = [
+  { id: 'acts', label: 'Guided (Acts)' },
+  { id: 'location', label: 'By Location' },
+  { id: 'category', label: 'By Mystery' },
+];
+
 export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
   tab,
+  orderMode,
   unlockedBullets,
   spoilerFreeMode,
   focusedNodeId,
+  onChangeOrderMode,
   onClearFocusedNode,
   onToggleStep,
   onToggleBullet,
@@ -47,9 +63,12 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
   const [highlightedStepId, setHighlightedStepId] = useState<string | null>(
     null
   );
-  const [collapsedActs, setCollapsedActs] = useState<Record<number, boolean>>(
-    {}
-  );
+  const [collapsedSections, setCollapsedSections] = useState<
+    Record<string, boolean>
+  >({});
+  const [expandedEntries, setExpandedEntries] = useState<
+    Record<string, boolean>
+  >({});
   const [showTopButton, setShowTopButton] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<Record<string, HTMLElement | null>>({});
@@ -84,14 +103,32 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
     [tab, unlockedBullets]
   );
 
+  const getSectionKey = React.useCallback(
+    (step: ProgressionStep): string => {
+      if (orderMode === 'location') {
+        return `loc-${getLocationGroupForNode(tab, step.nodeId).id}`;
+      }
+      if (orderMode === 'category') {
+        const node = nodeMap[step.nodeId];
+        return `cat-${node?.category ?? 'grey'}`;
+      }
+      return `act-${step.act}`;
+    },
+    [orderMode, tab, nodeMap]
+  );
+
   // Reset transient filters/confirm when switching between Base Game & DLC tabs
   useEffect(() => {
     setConfirmReset(false);
     setSearchQuery('');
     setFilter('all');
-    setCollapsedActs({});
+    setCollapsedSections({});
     setShowTopButton(false);
   }, [tab]);
+
+  useEffect(() => {
+    setCollapsedSections({});
+  }, [orderMode]);
 
   // Scroll to focused node when jumping from Rumor Map ("Open in Guide")
   useEffect(() => {
@@ -100,7 +137,8 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
     if (!match) return;
     setFilter('all');
     setSearchQuery('');
-    setCollapsedActs((prev) => ({ ...prev, [match.act]: false }));
+    setCollapsedSections((prev) => ({ ...prev, [getSectionKey(match)]: false }));
+    setExpandedEntries((prev) => ({ ...prev, [match.stepId]: true }));
     setHighlightedStepId(match.stepId);
 
     const timer = window.setTimeout(() => {
@@ -110,7 +148,7 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
     }, 60);
 
     return () => window.clearTimeout(timer);
-  }, [focusedNodeId, steps, onClearFocusedNode]);
+  }, [focusedNodeId, steps, onClearFocusedNode, getSectionKey]);
 
   // Clear highlight ring after a short delay
   useEffect(() => {
@@ -122,7 +160,10 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
   const scrollToStep = (stepId: string) => {
     const target = stepMap[stepId];
     if (target) {
-      setCollapsedActs((prev) => ({ ...prev, [target.act]: false }));
+      setCollapsedSections((prev) => ({
+        ...prev,
+        [getSectionKey(target)]: false,
+      }));
     }
     setFilter('all');
     setSearchQuery('');
@@ -135,8 +176,11 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
     }, 40);
   };
 
-  const toggleAct = (act: number) => {
-    setCollapsedActs((prev) => ({ ...prev, [act]: !prev[act] }));
+  const toggleSection = (sectionKey: string) => {
+    setCollapsedSections((prev) => ({
+      ...prev,
+      [sectionKey]: !prev[sectionKey],
+    }));
   };
 
   const scrollToTop = () => {
@@ -174,33 +218,64 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
     });
   }, [steps, unlockedBullets, filter, searchQuery, nodeMap]);
 
-  const actGroups = useMemo(() => {
-    const groups: {
-      act: number;
-      actTitle: string;
-      steps: ProgressionStep[];
-    }[] = [];
-    for (const step of filteredSteps) {
-      let group = groups.find((g) => g.act === step.act);
-      if (!group) {
-        group = { act: step.act, actTitle: step.actTitle, steps: [] };
-        groups.push(group);
-      }
-      group.steps.push(step);
-    }
-    return groups;
-  }, [filteredSteps]);
+  interface SectionGroup {
+    key: string;
+    badge: string;
+    badgeColor?: string;
+    shortLabel: string;
+    title: string;
+    allSteps: ProgressionStep[];
+    steps: ProgressionStep[];
+  }
 
-  const allActs = useMemo(() => {
+  const allSections = useMemo((): Omit<SectionGroup, 'steps'>[] => {
+    if (orderMode === 'location') {
+      const defs = tab === 'dlc' ? DLC_LOCATION_GROUPS : BASE_LOCATION_GROUPS;
+      const groups: Omit<SectionGroup, 'steps'>[] = defs.map((def) => ({
+        key: `loc-${def.id}`,
+        badge: 'LOCATION',
+        shortLabel: def.shortLabel,
+        title: def.label,
+        allSteps: steps.filter(
+          (s) => getLocationGroupForNode(tab, s.nodeId).id === def.id
+        ),
+      }));
+      return groups.filter((g) => g.allSteps.length > 0);
+    }
+
+    if (orderMode === 'category') {
+      return CATEGORIES.map((cat) => ({
+        key: `cat-${cat.id}`,
+        badge: 'MYSTERY',
+        badgeColor: cat.baseColor,
+        shortLabel: cat.label,
+        title: cat.label,
+        allSteps: steps.filter((s) => nodeMap[s.nodeId]?.category === cat.id),
+      })).filter((g) => g.allSteps.length > 0);
+    }
+
     const seen = new Map<number, string>();
     for (const s of steps) {
       if (!seen.has(s.act)) seen.set(s.act, s.actTitle);
     }
     return Array.from(seen.entries()).map(([act, actTitle]) => ({
-      act,
-      actTitle,
+      key: `act-${act}`,
+      badge: `ACT ${act}`,
+      shortLabel: `Act ${act}`,
+      title: actTitle,
+      allSteps: steps.filter((s) => s.act === act),
     }));
-  }, [steps]);
+  }, [orderMode, tab, steps, nodeMap]);
+
+  const visibleSections = useMemo((): SectionGroup[] => {
+    const filteredSet = new Set(filteredSteps.map((s) => s.stepId));
+    return allSections
+      .map((sec) => ({
+        ...sec,
+        steps: sec.allSteps.filter((s) => filteredSet.has(s.stepId)),
+      }))
+      .filter((sec) => sec.steps.length > 0);
+  }, [allSections, filteredSteps]);
 
   const progressPct =
     summary.totalBullets > 0
@@ -210,16 +285,17 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
   const isDlc = tab === 'dlc';
   const accentHex = isDlc ? '#3280ff' : '#388a5d';
 
-  const allActsCollapsed =
-    allActs.length > 0 && allActs.every((a) => Boolean(collapsedActs[a.act]));
+  const allSectionsCollapsed =
+    allSections.length > 0 &&
+    allSections.every((sec) => Boolean(collapsedSections[sec.key]));
 
-  const handleToggleAllActs = () => {
-    if (allActsCollapsed) {
-      setCollapsedActs({});
+  const handleToggleAllSections = () => {
+    if (allSectionsCollapsed) {
+      setCollapsedSections({});
     } else {
-      const next: Record<number, boolean> = {};
-      for (const a of allActs) next[a.act] = true;
-      setCollapsedActs(next);
+      const next: Record<string, boolean> = {};
+      for (const sec of allSections) next[sec.key] = true;
+      setCollapsedSections(next);
     }
   };
 
@@ -227,7 +303,7 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
     <div
       ref={scrollContainerRef}
       onScroll={handleScroll}
-      className="h-full w-full overflow-y-auto bg-page-bg text-log-text font-space-mono"
+      className="h-full w-full overflow-y-auto scrollbar-off bg-page-bg text-log-text font-space-mono"
     >
       <div className="max-w-5xl mx-auto px-4 md:px-8 pt-24 pb-20">
         {/* Header & Progress Card */}
@@ -249,9 +325,11 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                   : 'Outer Wilds — Progression Guide'}
               </h1>
               <p className="text-xs text-log-text/85 mt-1 max-w-2xl leading-relaxed">
-                Ordered by narrative-investigative discovery with multi-visit
-                revisits for prerequisite-gated bullets. Checking off any step
-                or bullet syncs directly with the Rumor Map.
+                {orderMode === 'acts'
+                  ? 'Ordered by narrative-investigative discovery with multi-visit revisits for prerequisite-gated bullets. Checking off any step or bullet syncs directly with the Rumor Map.'
+                  : orderMode === 'location'
+                    ? 'Grouped by planet and region so you can explore in any order you like. Checking off any step or bullet syncs directly with the Rumor Map.'
+                    : 'Grouped by Ship Log mystery thread to help you trace connected rumors at your own pace. Checking off any step or bullet syncs directly with the Rumor Map.'}
               </p>
             </div>
 
@@ -310,23 +388,50 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
             </div>
           </div>
 
-          {/* Filter, Search & Act Jump Bar */}
+          {/* Filter, Order Switcher, Search & Jump Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-lightblue/30">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(['all', 'remaining', 'completed'] as StepFilter[]).map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setFilter(f)}
-                  className={`px-2.5 py-1 text-xs border cursor-pointer capitalize transition-colors ${
-                    filter === f
-                      ? 'bg-darkblue border-orange text-white font-bold'
-                      : 'bg-page-bg border-lightblue/50 text-log-text hover:text-white'
-                  }`}
-                >
-                  {f}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(['all', 'remaining', 'completed'] as StepFilter[]).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setFilter(f)}
+                    className={`px-2.5 py-1 text-xs border cursor-pointer capitalize transition-colors ${
+                      filter === f
+                        ? 'bg-darkblue border-orange text-white font-bold'
+                        : 'bg-page-bg border-lightblue/50 text-log-text hover:text-white'
+                    }`}
+                  >
+                    {f}
+                  </button>
+                ))}
+              </div>
+
+              <div
+                className="flex flex-wrap items-center gap-1 border-l border-lightblue/30 pl-3"
+                role="group"
+                aria-label="Guide order"
+              >
+                <span className="text-[11px] text-lightblue uppercase mr-1">
+                  Order:
+                </span>
+                {ORDER_MODE_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => onChangeOrderMode(opt.id)}
+                    aria-pressed={orderMode === opt.id}
+                    className={`px-2.5 py-1 text-xs border cursor-pointer transition-colors ${
+                      orderMode === opt.id
+                        ? 'bg-darkblue border-orange text-white font-bold'
+                        : 'bg-page-bg border-lightblue/50 text-log-text hover:text-white'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <input
@@ -343,53 +448,55 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
             <span className="text-[11px] text-lightblue uppercase mr-1">
               Jump to:
             </span>
-            {allActs.map((a) => (
+            {allSections.map((sec) => (
               <a
-                key={a.act}
-                href={`#guide-act-${tab}-${a.act}`}
+                key={sec.key}
+                href={`#guide-sec-${tab}-${sec.key}`}
                 onClick={() =>
-                  setCollapsedActs((prev) => ({ ...prev, [a.act]: false }))
+                  setCollapsedSections((prev) => ({
+                    ...prev,
+                    [sec.key]: false,
+                  }))
                 }
                 className="px-2 py-0.5 text-[11px] bg-page-bg border border-lightblue/40 hover:border-orange text-log-text hover:text-white transition-colors"
               >
-                Act {a.act}
+                {sec.shortLabel}
               </a>
             ))}
             <button
               type="button"
-              onClick={handleToggleAllActs}
+              onClick={handleToggleAllSections}
               className="ml-auto px-2.5 py-0.5 text-[11px] bg-page-bg border border-lightblue/60 hover:border-orange text-lightblue hover:text-white cursor-pointer transition-colors"
             >
-              {allActsCollapsed ? 'Expand All' : 'Collapse All'}
+              {allSectionsCollapsed ? 'Expand All' : 'Collapse All'}
             </button>
           </div>
         </section>
 
         {/* Empty State */}
-        {actGroups.length === 0 && (
+        {visibleSections.length === 0 && (
           <div className="bg-log-bg border-2 border-lightblue/60 p-8 text-center text-sm text-log-text">
             No steps match your current filter.
           </div>
         )}
 
-        {/* Acts & Steps */}
+        {/* Sections & Steps */}
         <div className="space-y-8">
-          {actGroups.map((group) => {
-            const actAllSteps = steps.filter((s) => s.act === group.act);
-            const actDoneCount = actAllSteps.filter((s) =>
+          {visibleSections.map((group) => {
+            const groupDoneCount = group.allSteps.filter((s) =>
               isStepCompleted(s, unlockedBullets)
             ).length;
-            const isCollapsed = Boolean(collapsedActs[group.act]);
+            const isCollapsed = Boolean(collapsedSections[group.key]);
 
             return (
               <section
-                key={group.act}
-                id={`guide-act-${tab}-${group.act}`}
+                key={group.key}
+                id={`guide-sec-${tab}-${group.key}`}
                 className="scroll-mt-24"
               >
                 <button
                   type="button"
-                  onClick={() => toggleAct(group.act)}
+                  onClick={() => toggleSection(group.key)}
                   aria-expanded={!isCollapsed}
                   className="w-full flex flex-wrap items-center justify-between gap-2 bg-darkblue/90 hover:bg-darkblue border-2 border-lightblue hover:border-orange px-4 py-2.5 mb-3 cursor-pointer transition-colors text-left"
                 >
@@ -397,15 +504,21 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                     <span className="text-orange text-sm font-bold w-4 inline-block text-center">
                       {isCollapsed ? '▸' : '▾'}
                     </span>
-                    <span className="px-2 py-0.5 bg-orange text-page-bg font-bold text-xs">
-                      ACT {group.act}
+                    <span
+                      className="px-2 py-0.5 font-bold text-xs"
+                      style={{
+                        backgroundColor: group.badgeColor ?? '#ff7d24',
+                        color: group.badgeColor ? '#ffffff' : '#02101b',
+                      }}
+                    >
+                      {group.badge}
                     </span>
                     <h2 className="font-serif text-base md:text-lg uppercase text-white tracking-wide">
-                      {group.actTitle}
+                      {group.title}
                     </h2>
                   </div>
                   <span className="text-xs text-lightblue font-bold">
-                    {actDoneCount}/{actAllSteps.length} steps
+                    {groupDoneCount}/{group.allSteps.length} steps
                   </span>
                 </button>
 
@@ -567,59 +680,77 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                         </p>
 
                         {/* Specific Bullets Unlocked in This Step */}
-                        <div className="ml-8 bg-page-bg/80 border border-lightblue/30 p-3">
-                          <div className="text-[11px] uppercase tracking-wider text-lightblue mb-2">
-                            Ship Log Entries Unlocked ({stepUnlocked}/
-                            {totalInStep})
-                          </div>
-                          <div className="space-y-1.5">
-                            {step.specificBulletsUnlocked.map((bulletIdx) => {
-                              const bulletText = node.entries[bulletIdx];
-                              const checked = unlockedSet.has(bulletIdx);
-                              const checkboxId = `guide-${step.stepId}-b-${bulletIdx}`;
-                              return (
-                                <label
-                                  key={bulletIdx}
-                                  htmlFor={checkboxId}
-                                  className={`flex items-start gap-2.5 cursor-pointer select-none text-xs leading-snug p-1 -mx-1 hover:bg-darkblue/40 transition-colors ${
-                                    spoilerFreeMode && !checked
-                                      ? 'font-flow-block'
-                                      : ''
-                                  } ${checked ? 'text-white' : 'text-log-text/85'}`}
-                                >
-                                  <input
-                                    id={checkboxId}
-                                    type="checkbox"
-                                    checked={checked}
-                                    onChange={() =>
-                                      onToggleBullet(step.nodeId, bulletIdx)
-                                    }
-                                    className="sr-only"
-                                  />
-                                  <span
-                                    className="mt-0.5 w-3.5 h-3.5 flex items-center justify-center flex-shrink-0 border text-[10px] font-bold transition-colors"
-                                    style={{
-                                      backgroundColor: checked
-                                        ? displayBadgeColor
-                                        : 'transparent',
-                                      borderColor: checked
-                                        ? displayBadgeColor
-                                        : '#5878b6',
-                                      color: '#ffffff',
-                                    }}
+                        <div className="ml-8 bg-page-bg/80 border border-lightblue/30">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedEntries((prev) => ({
+                                ...prev,
+                                [step.stepId]: !prev[step.stepId],
+                              }))
+                            }
+                            aria-expanded={Boolean(expandedEntries[step.stepId])}
+                            className="w-full flex items-center justify-between px-3 py-2 text-[11px] uppercase tracking-wider text-lightblue hover:text-white cursor-pointer transition-colors"
+                          >
+                            <span>
+                              Ship Log Entries Unlocked ({stepUnlocked}/
+                              {totalInStep})
+                            </span>
+                            <span className="text-orange font-bold">
+                              {expandedEntries[step.stepId] ? '▾' : '▸'}
+                            </span>
+                          </button>
+
+                          {expandedEntries[step.stepId] && (
+                            <div className="space-y-1.5 px-3 pb-3 pt-1 border-t border-lightblue/20">
+                              {step.specificBulletsUnlocked.map((bulletIdx) => {
+                                const bulletText = node.entries[bulletIdx];
+                                const checked = unlockedSet.has(bulletIdx);
+                                const checkboxId = `guide-${step.stepId}-b-${bulletIdx}`;
+                                return (
+                                  <label
+                                    key={bulletIdx}
+                                    htmlFor={checkboxId}
+                                    className={`flex items-start gap-2.5 cursor-pointer select-none text-xs leading-snug p-1 -mx-1 hover:bg-darkblue/40 transition-colors ${
+                                      spoilerFreeMode && !checked
+                                        ? 'font-flow-block'
+                                        : ''
+                                    } ${checked ? 'text-white' : 'text-log-text/85'}`}
                                   >
-                                    {checked ? '✓' : ''}
-                                  </span>
-                                  <span>
-                                    <span className="text-lightblue mr-1.5">
-                                      [{bulletIdx + 1}]
+                                    <input
+                                      id={checkboxId}
+                                      type="checkbox"
+                                      checked={checked}
+                                      onChange={() =>
+                                        onToggleBullet(step.nodeId, bulletIdx)
+                                      }
+                                      className="sr-only"
+                                    />
+                                    <span
+                                      className="mt-0.5 w-3.5 h-3.5 flex items-center justify-center flex-shrink-0 border text-[10px] font-bold transition-colors"
+                                      style={{
+                                        backgroundColor: checked
+                                          ? displayBadgeColor
+                                          : 'transparent',
+                                        borderColor: checked
+                                          ? displayBadgeColor
+                                          : '#5878b6',
+                                        color: '#ffffff',
+                                      }}
+                                    >
+                                      {checked ? '✓' : ''}
                                     </span>
-                                    {bulletText}
-                                  </span>
-                                </label>
-                              );
-                            })}
-                          </div>
+                                    <span>
+                                      <span className="text-lightblue mr-1.5">
+                                        [{bulletIdx + 1}]
+                                      </span>
+                                      {bulletText}
+                                    </span>
+                                  </label>
+                                );
+                              })}
+                            </div>
+                          )}
                         </div>
                       </article>
                     );

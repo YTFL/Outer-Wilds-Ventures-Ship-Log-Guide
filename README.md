@@ -2,7 +2,7 @@
 
 Explore the solar system at your own pace with an interactive recreation of the **Outer Wilds** Ship Log Rumor Map and a step-by-step playthrough companion for both the **Base Game** and **Echoes of the Eye** DLC. Track every discovery, follow rumor threads across planets, and keep unvisited mysteries hidden with built-in **Spoiler-Free Mode**.
 
-![Interactive Rumor Map](docs/screenshots/rumor-map.png)
+![Interactive Rumor Map](screenshots/rumor-map.png)
 
 ## What You Can Do
 
@@ -32,29 +32,29 @@ Explore the solar system at your own pace with an interactive recreation of the 
 
 Pick **Launch** to browse the complete Ship Log right away, or **Hide Spoilers** to keep undiscovered locations redacted while you play.
 
-![Spoiler Warning Launch Modal](docs/screenshots/consent-modal.png)
+![Spoiler Warning Launch Modal](screenshots/consent-modal.png)
 
 ### Inspect Locations & Check Off Clues
 
 Click any card on the Rumor Map (shown here zoomed in on **Ash Twin Project** with **Entry Counts** enabled) to check off individual entries, mark an entire card complete, or jump straight to its guide step.
 
-![Node Detail Panel](docs/screenshots/node-detail-panel.png)
+![Node Detail Panel](screenshots/node-detail-panel.png)
 
 ### Base Game & DLC Walkthroughs
 
 Track your expedition Act by Act with progress bars, search, timing hints, and prerequisite links for both the **Base Game** and **Echoes of the Eye**.
 
-![Base Game Progression Guide](docs/screenshots/base-game-guide.png)
+![Base Game Progression Guide](screenshots/base-game-guide.png)
 
-![DLC Progression Guide](docs/screenshots/dlc-guide.png)
+![DLC Progression Guide](screenshots/dlc-guide.png)
 
 ### Spoiler-Free Exploration
 
 With **Spoiler-Free** turned on, only the locations and clues you have already logged are revealed—everything else stays masked in both the Rumor Map and the Progression Guides.
 
-![Spoiler-Free Rumor Map](docs/screenshots/spoiler-free-mode.png)
+![Spoiler-Free Rumor Map](screenshots/spoiler-free-mode.png)
 
-![Spoiler-Free Progression Guide](docs/screenshots/spoiler-free-guide.png)
+![Spoiler-Free Progression Guide](screenshots/spoiler-free-guide.png)
 
 ---
 

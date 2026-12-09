@@ -3,6 +3,7 @@ import { SHIP_LOG_NODES } from '../data/shipLogData';
 import type {
   AppViewTab,
   CategoryId,
+  GuideOrderMode,
   ProgressionStep,
   ProgressionTab,
   UnlockedBulletsMap,
@@ -28,6 +29,7 @@ export const INITIAL_CATEGORIES: Record<CategoryId, boolean> = {
 interface PersistedShipLogState {
   consentDismissed: boolean;
   activeTab: AppViewTab;
+  guideOrderMode: GuideOrderMode;
   visibleCategories: Record<CategoryId, boolean>;
   showLogCounts: boolean;
   spoilerFreeMode: boolean;
@@ -35,6 +37,7 @@ interface PersistedShipLogState {
 }
 
 const VALID_TABS = new Set<AppViewTab>(['map', 'base', 'dlc']);
+const VALID_ORDER_MODES = new Set<GuideOrderMode>(['acts', 'location', 'category']);
 const CATEGORY_IDS: CategoryId[] = [
   'green',
   'purple',
@@ -48,6 +51,7 @@ function loadInitialState(): PersistedShipLogState {
   const fallback: PersistedShipLogState = {
     consentDismissed: false,
     activeTab: 'map',
+    guideOrderMode: 'acts',
     visibleCategories: { ...INITIAL_CATEGORIES },
     showLogCounts: false,
     spoilerFreeMode: false,
@@ -74,6 +78,10 @@ function loadInitialState(): PersistedShipLogState {
         parsed.activeTab && VALID_TABS.has(parsed.activeTab)
           ? parsed.activeTab
           : 'map',
+      guideOrderMode:
+        parsed.guideOrderMode && VALID_ORDER_MODES.has(parsed.guideOrderMode)
+          ? parsed.guideOrderMode
+          : 'acts',
       visibleCategories: categories,
       showLogCounts: Boolean(parsed.showLogCounts),
       spoilerFreeMode: Boolean(parsed.spoilerFreeMode),
@@ -101,6 +109,10 @@ export function useShipLogState() {
 
   const setActiveTab = useCallback((tab: AppViewTab) => {
     setState((prev) => ({ ...prev, activeTab: tab }));
+  }, []);
+
+  const setGuideOrderMode = useCallback((mode: GuideOrderMode) => {
+    setState((prev) => ({ ...prev, guideOrderMode: mode }));
   }, []);
 
   const toggleCategory = useCallback((id: CategoryId) => {
@@ -201,6 +213,7 @@ export function useShipLogState() {
     ...state,
     setConsentDismissed,
     setActiveTab,
+    setGuideOrderMode,
     toggleCategory,
     ensureCategoryVisible,
     toggleLogCounts,
