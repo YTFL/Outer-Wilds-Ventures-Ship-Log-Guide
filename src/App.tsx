@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { ConsentModal } from './components/ConsentModal';
 import { FloatingControls } from './components/FloatingControls';
 import { LogDetailPanel } from './components/LogDetailPanel';
@@ -114,7 +121,7 @@ export function App() {
   );
 
   const prevAnimatePathUnlocksRef = useRef(animatePathUnlocks);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const wasEnabled = prevAnimatePathUnlocksRef.current;
     prevAnimatePathUnlocksRef.current = animatePathUnlocks;
 

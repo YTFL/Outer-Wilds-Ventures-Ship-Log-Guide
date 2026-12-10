@@ -58,6 +58,14 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
   const svgRef = useRef<SVGSVGElement>(null);
   const transformGroupRef = useRef<SVGGElement>(null);
   const rafRef = useRef<number | null>(null);
+  const prevAnimateRef = useRef(animatePathUnlocks);
+  const skipPopIdsRef = useRef<Set<string>>(new Set());
+  if (!prevAnimateRef.current && animatePathUnlocks) {
+    skipPopIdsRef.current = new Set(nodes.map((n) => n.id));
+  } else if (!animatePathUnlocks) {
+    skipPopIdsRef.current = new Set();
+  }
+  prevAnimateRef.current = animatePathUnlocks;
   const liveTransformRef = useRef({ scale, tx, ty });
   const dragRef = useRef<{
     active: boolean;
@@ -235,15 +243,12 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                     ? 'text-white'
                     : 'text-card-grey hover:text-white'
                 }`}
-                style={
-                  animatePathUnlocks
-                    ? {
-                        opacity: isPathUnlocked ? 1 : 0,
-                        pointerEvents: isPathUnlocked ? 'auto' : 'none',
-                        transition: 'opacity 300ms ease',
-                      }
-                    : undefined
-                }
+                style={{
+                  opacity: isPathUnlocked ? 1 : 0,
+                  pointerEvents: isPathUnlocked ? 'auto' : 'none',
+                  transition: 'opacity 300ms ease',
+                  transitionDelay: isPathUnlocked ? '0ms' : '600ms',
+                }}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -258,18 +263,12 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                   y2={y2}
                   stroke="#02101b"
                   strokeWidth={10}
-                  strokeDasharray={animatePathUnlocks ? lineLength : undefined}
-                  strokeDashoffset={
-                    animatePathUnlocks ? (isPathUnlocked ? 0 : -lineLength) : undefined
-                  }
-                  style={
-                    animatePathUnlocks
-                      ? {
-                          transition:
-                            'stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1)',
-                        }
-                      : undefined
-                  }
+                  strokeDasharray={lineLength}
+                  strokeDashoffset={isPathUnlocked ? 0 : -lineLength}
+                  style={{
+                    transition:
+                      'stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
                 />
                 {/* Foreground rumor line */}
                 <line
@@ -279,31 +278,21 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                   y2={y2}
                   stroke="currentColor"
                   strokeWidth={5}
-                  strokeDasharray={animatePathUnlocks ? lineLength : undefined}
-                  strokeDashoffset={
-                    animatePathUnlocks ? (isPathUnlocked ? 0 : -lineLength) : undefined
-                  }
-                  style={
-                    animatePathUnlocks
-                      ? {
-                          transition:
-                            'stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1)',
-                        }
-                      : undefined
-                  }
+                  strokeDasharray={lineLength}
+                  strokeDashoffset={isPathUnlocked ? 0 : -lineLength}
+                  style={{
+                    transition:
+                      'stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
                 />
                 {/* Midpoint chevron arrowheads */}
                 <g
                   transform={`translate(${mx}, ${my}) rotate(${angleDeg})`}
-                  style={
-                    animatePathUnlocks
-                      ? {
-                          opacity: isPathUnlocked ? 1 : 0,
-                          transition: 'opacity 350ms ease',
-                          transitionDelay: isPathUnlocked ? '250ms' : '0ms',
-                        }
-                      : undefined
-                  }
+                  style={{
+                    opacity: isPathUnlocked ? 1 : 0,
+                    transition: 'opacity 350ms ease',
+                    transitionDelay: isPathUnlocked ? '250ms' : '0ms',
+                  }}
                 >
                   <svg
                     x={-19.5}
@@ -351,13 +340,10 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
               !isDiscoveredInPathMode &&
               revealedEndNodeIds.has(node.id);
 
-            if (
+            const isHiddenInPathMode =
               animatePathUnlocks &&
               !isDiscoveredInPathMode &&
-              !isRumoredInPathMode
-            ) {
-              return null;
-            }
+              !isRumoredInPathMode;
 
             const isRedacted = spoilerFreeMode && !hasAnyUnlocked;
 
@@ -373,6 +359,11 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
               <g
                 key={node.id}
                 transform={`translate(${node.x}, ${node.y}) scale(${node.cardScale})`}
+                style={{
+                  opacity: isHiddenInPathMode ? 0 : 1,
+                  pointerEvents: isHiddenInPathMode ? 'none' : 'auto',
+                  transition: 'opacity 400ms ease',
+                }}
               >
                 <foreignObject
                   width={node.foWidth}
@@ -398,7 +389,9 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                       }
                     }}
                     className={`relative w-full h-full flex flex-col cursor-pointer select-none text-white ${
-                      animatePathUnlocks ? 'animate-node-pop' : ''
+                      animatePathUnlocks && !skipPopIdsRef.current.has(node.id)
+                        ? 'animate-node-pop'
+                        : ''
                     } ${
                       isHighlighted
                         ? 'brightness-110'

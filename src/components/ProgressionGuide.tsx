@@ -22,6 +22,28 @@ import {
   isStepCompleted,
 } from '../utils/shipLogProgress';
 
+function highlightText(text: string, query: string): React.ReactNode {
+  const q = query.trim();
+  if (!q) return text;
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`(${escaped})`, 'gi');
+  const parts = text.split(regex);
+  if (parts.length === 1) return text;
+  const lowerQ = q.toLowerCase();
+  return parts.map((part, i) =>
+    part.toLowerCase() === lowerQ ? (
+      <mark
+        key={i}
+        className="bg-orange/30 text-orange font-bold px-0.5 rounded-[2px]"
+      >
+        {part}
+      </mark>
+    ) : (
+      part
+    )
+  );
+}
+
 interface ProgressionGuideProps {
   tab: ProgressionTab;
   orderMode: GuideOrderMode;
@@ -378,7 +400,7 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
               <span className="text-white font-bold">
                 {summary.completedSteps}/{summary.totalSteps} Steps •{' '}
                 {summary.completedNodes}/{summary.totalNodes} Nodes Complete •{' '}
-                {summary.completedBullets}/{summary.totalBullets} Bullets Logged
+                {summary.completedBullets}/{summary.totalBullets} Ship Log Entries
               </span>
               <span className="text-orange font-bold">{progressPct}%</span>
             </div>
@@ -602,7 +624,7 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                                     done ? 'line-through decoration-white/40' : ''
                                   }`}
                                 >
-                                  {step.stepTitle}
+                                  {highlightText(step.stepTitle, searchQuery)}
                                 </h3>
                               </div>
 
@@ -613,7 +635,7 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                                   }`}
                                   style={{ backgroundColor: displayBadgeColor }}
                                 >
-                                  {node.title}
+                                  {highlightText(node.title, searchQuery)}
                                 </span>
 
                                 {isMultiVisit && (
@@ -624,7 +646,7 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
 
                                 {step.timingTag && (
                                   <span className="px-2 py-0.5 text-[11px] border border-lightblue/60 text-lightblue bg-page-bg">
-                                    ⏱ {step.timingTag}
+                                    ⏱ {highlightText(step.timingTag, searchQuery)}
                                   </span>
                                 )}
 
@@ -664,8 +686,8 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                                   onClick={() => scrollToStep(prereqId)}
                                   className={`px-2 py-0.5 text-[11px] border cursor-pointer transition-colors ${
                                     prereqDone
-                                      ? 'border-card-green/60 text-card-green-hover bg-card-green/10'
-                                      : 'border-lightblue/40 text-log-text hover:border-orange hover:text-white'
+                                      ? 'border-white/70 text-white font-bold bg-white/10 hover:border-orange'
+                                      : 'border-card-grey/50 text-card-grey hover:border-orange hover:text-white'
                                   }`}
                                 >
                                   #{stepIndexMap[prereqId]} {prereq.stepTitle}
@@ -681,7 +703,7 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                             !stepRevealed ? 'font-flow-block' : ''
                           }`}
                         >
-                          {step.actionableInstructions}
+                          {highlightText(step.actionableInstructions, searchQuery)}
                         </p>
 
                         {/* Specific Bullets Unlocked in This Step */}
@@ -749,7 +771,7 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                                       <span className="text-lightblue mr-1.5">
                                         [{bulletIdx + 1}]
                                       </span>
-                                      {bulletText}
+                                      {highlightText(bulletText, searchQuery)}
                                     </span>
                                   </label>
                                 );
