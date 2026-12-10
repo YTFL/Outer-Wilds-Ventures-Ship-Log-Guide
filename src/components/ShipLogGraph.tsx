@@ -59,7 +59,9 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
   const transformGroupRef = useRef<SVGGElement>(null);
   const rafRef = useRef<number | null>(null);
   const prevAnimateRef = useRef(animatePathUnlocks);
-  const skipPopIdsRef = useRef<Set<string>>(new Set());
+  const skipPopIdsRef = useRef<Set<string>>(
+    new Set([...revealedNodeIds, ...revealedEndNodeIds])
+  );
   if (!prevAnimateRef.current && animatePathUnlocks) {
     skipPopIdsRef.current = new Set(nodes.map((n) => n.id));
   } else if (!animatePathUnlocks) {
@@ -389,7 +391,9 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                       }
                     }}
                     className={`relative w-full h-full flex flex-col cursor-pointer select-none text-white ${
-                      animatePathUnlocks && !skipPopIdsRef.current.has(node.id)
+                      animatePathUnlocks &&
+                      !isHiddenInPathMode &&
+                      !skipPopIdsRef.current.has(node.id)
                         ? 'animate-node-pop'
                         : ''
                     } ${

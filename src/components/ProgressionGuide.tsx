@@ -583,7 +583,8 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                         data-step-id={step.stepId}
                         data-node-id={step.nodeId}
                         data-completed={done}
-                        className={`bg-log-bg border-2 p-4 transition-colors ${
+                        onClick={() => onToggleStep(step)}
+                        className={`bg-log-bg border-2 p-4 transition-colors cursor-pointer ${
                           isHighlighted
                             ? 'border-orange shadow-lg shadow-orange/20'
                             : done
@@ -599,7 +600,10 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                               role="checkbox"
                               aria-checked={done}
                               aria-label={`Mark ${step.stepTitle} complete`}
-                              onClick={() => onToggleStep(step)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onToggleStep(step);
+                              }}
                               className="mt-0.5 w-5 h-5 flex items-center justify-center flex-shrink-0 border-2 cursor-pointer transition-colors text-xs font-bold"
                               style={{
                                 backgroundColor: done
@@ -659,7 +663,10 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
 
                           <button
                             type="button"
-                            onClick={() => onShowOnMap(step.nodeId)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onShowOnMap(step.nodeId);
+                            }}
                             className="px-2.5 py-1 border border-lightblue/70 hover:border-orange text-xs text-white bg-page-bg cursor-pointer transition-colors flex-shrink-0"
                           >
                             Show on Map
@@ -710,12 +717,13 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                         <div className="ml-8 bg-page-bg/80 border border-lightblue/30">
                           <button
                             type="button"
-                            onClick={() =>
+                            onClick={(e) => {
+                              e.stopPropagation();
                               setExpandedEntries((prev) => ({
                                 ...prev,
                                 [step.stepId]: !prev[step.stepId],
-                              }))
-                            }
+                              }));
+                            }}
                             aria-expanded={Boolean(expandedEntries[step.stepId])}
                             className="w-full flex items-center justify-between px-3 py-2 text-[11px] uppercase tracking-wider text-lightblue hover:text-white cursor-pointer transition-colors"
                           >
@@ -733,26 +741,22 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                               {step.specificBulletsUnlocked.map((bulletIdx) => {
                                 const bulletText = node.entries[bulletIdx];
                                 const checked = unlockedSet.has(bulletIdx);
-                                const checkboxId = `guide-${step.stepId}-b-${bulletIdx}`;
                                 return (
-                                  <label
+                                  <button
                                     key={bulletIdx}
-                                    htmlFor={checkboxId}
-                                    className={`flex items-start gap-2.5 cursor-pointer select-none text-xs leading-snug p-1 -mx-1 hover:bg-darkblue/40 transition-colors ${
+                                    type="button"
+                                    role="checkbox"
+                                    aria-checked={checked}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      onToggleBullet(step.nodeId, bulletIdx);
+                                    }}
+                                    className={`w-full text-left flex items-start gap-2.5 cursor-pointer select-none text-xs leading-snug p-1 -mx-1 hover:bg-darkblue/40 transition-colors ${
                                       spoilerFreeMode && !checked
                                         ? 'font-flow-block'
                                         : ''
                                     } ${checked ? 'text-white' : 'text-log-text/85'}`}
                                   >
-                                    <input
-                                      id={checkboxId}
-                                      type="checkbox"
-                                      checked={checked}
-                                      onChange={() =>
-                                        onToggleBullet(step.nodeId, bulletIdx)
-                                      }
-                                      className="sr-only"
-                                    />
                                     <span
                                       className="mt-0.5 w-3.5 h-3.5 flex items-center justify-center flex-shrink-0 border text-[10px] font-bold transition-colors"
                                       style={{
@@ -773,7 +777,7 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
                                       </span>
                                       {highlightText(bulletText, searchQuery)}
                                     </span>
-                                  </label>
+                                  </button>
                                 );
                               })}
                             </div>
