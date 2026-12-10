@@ -5,6 +5,19 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
   // ACT 1 — Launching & First Leads (Timber Hearth & The Attlerock)
   // =========================================================================
   {
+    stepId: 'zero-g-cave-64-visit-1',
+    tab: 'base',
+    act: 1,
+    actTitle: 'Launching & First Leads',
+    nodeId: 'zero-g-cave-64',
+    stepTitle: 'Zero-G Cave Training',
+    timingTag: 'Loop 1 (Optional Tutorial)',
+    specificBulletsUnlocked: [0, 1],
+    prerequisites: [],
+    actionableInstructions:
+      'Before heading to the launch pad, drop down the mine shaft in the center of the Village to enter the Zero-G Cave. Talk to Gossan, suit up, descend into zero gravity, and use your Scout/thrusters to locate and repair the broken model satellite.',
+  },
+  {
     stepId: 'village-18-visit-1',
     tab: 'base',
     act: 1,
@@ -16,32 +29,6 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     prerequisites: [],
     actionableInstructions:
       'Explore Timber Hearth Village and talk to Slate, Gossan, and Hal (who translates the Nomai statue text in the Observatory). Take the elevator up to Hornfels to get the launch codes. On your way back down, the Nomai statue turns and pairs with you. Crucial missable step: speak to Hal standing just outside the Observatory in Loop 1 before you launch or die to log their reaction.',
-  },
-  {
-    stepId: 'zero-g-cave-64-visit-1',
-    tab: 'base',
-    act: 1,
-    actTitle: 'Launching & First Leads',
-    nodeId: 'zero-g-cave-64',
-    stepTitle: 'Zero-G Cave Training',
-    timingTag: 'Loop 1 (Optional Tutorial)',
-    specificBulletsUnlocked: [0, 1],
-    prerequisites: ['village-18-visit-1'],
-    actionableInstructions:
-      'Before heading to the launch pad, drop down the mine shaft in the center of the Village to enter the Zero-G Cave. Talk to Gossan, suit up, descend into zero gravity, and use your Scout/thrusters to locate and repair the broken model satellite.',
-  },
-  {
-    stepId: 'quantum-grove-13-visit-1',
-    tab: 'base',
-    act: 1,
-    actTitle: 'Launching & First Leads',
-    nodeId: 'quantum-grove-13',
-    stepTitle: 'Timber Hearth Quantum Grove',
-    timingTag: 'Any Loop',
-    specificBulletsUnlocked: [0, 1],
-    prerequisites: ['village-18-visit-1'],
-    actionableInstructions:
-      'Before leaving Timber Hearth (or right after lifting off), follow the Quantum Fluctuations signal to the crater grove near the Village. Look away and back to observe the wandering Quantum Shard, and read the poem carved into the tree beside the shard.',
   },
   {
     stepId: 'esker-s-camp-10-visit-1',
@@ -70,19 +57,6 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
       'Walk north from Esker’s camp to the Lunar Lookout platform at the Attlerock’s north pole (marked on your minimap). Read Esker’s Signalscope log and sweep your Signalscope across the sky to pinpoint the other travelers—and a mysterious harmonica signal coming from Timber Hearth itself.',
   },
   {
-    stepId: 'dark-bramble-seed-11-visit-1',
-    tab: 'base',
-    act: 1,
-    actTitle: 'Launching & First Leads',
-    nodeId: 'dark-bramble-seed-11',
-    stepTitle: 'Timber Hearth Dark Bramble Seed',
-    timingTag: 'Any Loop',
-    specificBulletsUnlocked: [0, 1, 2],
-    prerequisites: ['lunar-lookout-9-visit-1'],
-    actionableInstructions:
-      'Follow the harmonica signal back to Timber Hearth’s impact crater. Speak with Tektite, aim your Signalscope into the crashed bramble seed to confirm Feldspar’s harmonica, and launch your Little Scout straight into the seed’s glowing opening to photograph the impossible space inside.',
-  },
-  {
     stepId: 'eye-signal-locator-16-visit-1',
     tab: 'base',
     act: 1,
@@ -95,15 +69,25 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     actionableInstructions:
       'Fly to the Attlerock’s south pole crater ruin (referenced by Hal’s plaque in the Observatory). Spin the Nomai control ball inside the dome and translate all wall scrolls to learn they were searching for the "Eye of the universe" and built a stronger locator on Brittle Hollow.',
   },
+  {
+    stepId: 'dark-bramble-seed-11-visit-1',
+    tab: 'base',
+    act: 1,
+    actTitle: 'Launching & First Leads',
+    nodeId: 'dark-bramble-seed-11',
+    stepTitle: 'Timber Hearth Dark Bramble Seed',
+    timingTag: 'Any Loop',
+    specificBulletsUnlocked: [0, 1, 2],
+    prerequisites: ['lunar-lookout-9-visit-1'],
+    actionableInstructions:
+      'Follow the harmonica signal back to Timber Hearth’s impact crater. Speak with Tektite, aim your Signalscope into the crashed bramble seed to confirm Feldspar’s harmonica, and launch your Little Scout straight into the seed’s glowing opening to photograph the impossible space inside.',
+  },
 
-  // =========================================================================
-  // ACT 2 — Tracing the Travelers & Early Nomai Ruins
-  // =========================================================================
   {
     stepId: 'gabbro-s-island-24-visit-1',
     tab: 'base',
-    act: 2,
-    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    act: 1,
+    actTitle: 'Launching & First Leads',
     nodeId: 'gabbro-s-island-24',
     stepTitle: 'Gabbro’s Island (Visit 1: The Statue & Sky Flash)',
     timingTag: 'First Visit to Giant’s Deep',
@@ -111,6 +95,23 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     prerequisites: ['lunar-lookout-9-visit-1'],
     actionableInstructions:
       'Fly to Giant’s Deep and track the flute signal to Gabbro’s Island. Speak with Gabbro in their hammock and ask about the Nomai statue they found on Statue Island and the bright flash seen in Giant’s Deep’s orbit at the start of every loop.',
+  },
+
+  // =========================================================================
+  // ACT 2 — Tracing the Travelers & Early Nomai Ruins
+  // =========================================================================
+  {
+    stepId: 'gabbro-s-island-24-visit-2',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'gabbro-s-island-24',
+    stepTitle: 'Gabbro’s Island (Visit 2: Time Loop Realization)',
+    timingTag: 'Loop 2+ (After First Death)',
+    specificBulletsUnlocked: [2, 3],
+    prerequisites: ['gabbro-s-island-24-visit-1'],
+    actionableInstructions:
+      'Return to Gabbro on Giant’s Deep on your second loop or later (after experiencing at least one death/supernova). Ask Gabbro about dying and the time loop to unlock the remaining dialogue logs—and ask how they stay so calm to learn meditation.',
   },
   {
     stepId: 'statue-island-25-visit-1',
@@ -215,19 +216,6 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     prerequisites: ['the-sunless-city-32-visit-1'],
     actionableInstructions:
       'From the Sunless City’s Anglerfish Overlook, fire your Little Scout into the small hole leading to the fossil to light up the cavern, or use the hidden passage from Stepping Stone Cave (follow the wall path on the right side of the lit fossil). Read all scrolls and children’s game notes to learn that anglerfish are blind.',
-  },
-  {
-    stepId: 'gabbro-s-island-24-visit-2',
-    tab: 'base',
-    act: 2,
-    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
-    nodeId: 'gabbro-s-island-24',
-    stepTitle: 'Gabbro’s Island (Visit 2: Time Loop Realization)',
-    timingTag: 'Loop 2+ (After First Death)',
-    specificBulletsUnlocked: [2, 3],
-    prerequisites: ['gabbro-s-island-24-visit-1'],
-    actionableInstructions:
-      'Return to Gabbro on Giant’s Deep on your second loop or later (after experiencing at least one death/supernova). Ask Gabbro about dying and the time loop to unlock the remaining dialogue logs—and ask how they stay so calm to learn meditation.',
   },
   {
     stepId: 'riebeck-s-camp-12-visit-1',
@@ -337,6 +325,19 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
   // =========================================================================
   // ACT 3 — Mastering the Quantum & Planetary Mysteries
   // =========================================================================
+  {
+    stepId: 'quantum-grove-13-visit-1',
+    tab: 'base',
+    act: 3,
+    actTitle: 'Mastering the Quantum & Planetary Mysteries',
+    nodeId: 'quantum-grove-13',
+    stepTitle: 'Timber Hearth Quantum Grove',
+    timingTag: 'Any Loop',
+    specificBulletsUnlocked: [0, 1],
+    prerequisites: ['village-18-visit-1'],
+    actionableInstructions:
+      'Before leaving Timber Hearth (or right after lifting off), follow the Quantum Fluctuations signal to the crater grove near the Village. Look away and back to observe the wandering Quantum Shard, and read the poem carved into the tree beside the shard.',
+  },
   {
     stepId: 'quantum-shard-63-visit-1',
     tab: 'base',

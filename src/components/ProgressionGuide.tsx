@@ -28,6 +28,18 @@ interface ProgressionGuideProps {
   unlockedBullets: UnlockedBulletsMap;
   spoilerFreeMode: boolean;
   focusedNodeId: string | null;
+  collapsedSections: Record<string, boolean>;
+  expandedEntries: Record<string, boolean>;
+  onChangeCollapsedSections: (
+    updater:
+      | Record<string, boolean>
+      | ((prev: Record<string, boolean>) => Record<string, boolean>)
+  ) => void;
+  onChangeExpandedEntries: (
+    updater:
+      | Record<string, boolean>
+      | ((prev: Record<string, boolean>) => Record<string, boolean>)
+  ) => void;
   onChangeOrderMode: (mode: GuideOrderMode) => void;
   onClearFocusedNode: () => void;
   onToggleStep: (step: ProgressionStep) => void;
@@ -50,6 +62,10 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
   unlockedBullets,
   spoilerFreeMode,
   focusedNodeId,
+  collapsedSections,
+  expandedEntries,
+  onChangeCollapsedSections: setCollapsedSections,
+  onChangeExpandedEntries: setExpandedEntries,
   onChangeOrderMode,
   onClearFocusedNode,
   onToggleStep,
@@ -63,12 +79,6 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
   const [highlightedStepId, setHighlightedStepId] = useState<string | null>(
     null
   );
-  const [collapsedSections, setCollapsedSections] = useState<
-    Record<string, boolean>
-  >({});
-  const [expandedEntries, setExpandedEntries] = useState<
-    Record<string, boolean>
-  >({});
   const [showTopButton, setShowTopButton] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<Record<string, HTMLElement | null>>({});
@@ -106,13 +116,13 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
   const getSectionKey = React.useCallback(
     (step: ProgressionStep): string => {
       if (orderMode === 'location') {
-        return `loc-${getLocationGroupForNode(tab, step.nodeId).id}`;
+        return `${tab}-loc-${getLocationGroupForNode(tab, step.nodeId).id}`;
       }
       if (orderMode === 'category') {
         const node = nodeMap[step.nodeId];
-        return `cat-${node?.category ?? 'grey'}`;
+        return `${tab}-cat-${node?.category ?? 'grey'}`;
       }
-      return `act-${step.act}`;
+      return `${tab}-act-${step.act}`;
     },
     [orderMode, tab, nodeMap]
   );
@@ -122,13 +132,8 @@ export const ProgressionGuide: React.FC<ProgressionGuideProps> = ({
     setConfirmReset(false);
     setSearchQuery('');
     setFilter('all');
-    setCollapsedSections({});
     setShowTopButton(false);
   }, [tab]);
-
-  useEffect(() => {
-    setCollapsedSections({});
-  }, [orderMode]);
 
   // Scroll to focused node when jumping from Rumor Map ("Open in Guide")
   useEffect(() => {

@@ -10,10 +10,12 @@ interface FloatingControlsProps {
   visibleCategories: Record<CategoryId, boolean>;
   showLogCounts: boolean;
   spoilerFreeMode: boolean;
+  animatePathUnlocks: boolean;
   onSelectTab: (tab: AppViewTab) => void;
   onToggleCategory: (id: CategoryId) => void;
   onToggleLogCounts: () => void;
   onToggleSpoilerFree: () => void;
+  onToggleAnimatePathUnlocks: () => void;
   onResetAll: () => void;
 }
 
@@ -24,10 +26,12 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
   visibleCategories,
   showLogCounts,
   spoilerFreeMode,
+  animatePathUnlocks,
   onSelectTab,
   onToggleCategory,
   onToggleLogCounts,
   onToggleSpoilerFree,
+  onToggleAnimatePathUnlocks,
   onResetAll,
 }) => {
   const [categoriesOpen, setCategoriesOpen] = useState(false);
@@ -105,6 +109,28 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
             }}
           />
           <span>Entry Counts</span>
+        </button>
+      )}
+
+      {activeTab === 'map' && (
+        <button
+          type="button"
+          onClick={onToggleAnimatePathUnlocks}
+          aria-pressed={animatePathUnlocks}
+          className={`flex items-center gap-2 px-3 py-2 border-2 cursor-pointer transition-colors shadow-lg ${
+            animatePathUnlocks
+              ? 'bg-darkblue border-orange text-white'
+              : 'bg-log-bg/95 border-lightblue text-log-text hover:text-white hover:border-orange'
+          }`}
+        >
+          <span
+            className="w-3 h-3 inline-block flex-shrink-0"
+            style={{
+              backgroundColor: animatePathUnlocks ? '#ff7d24' : 'transparent',
+              border: '2px solid #ff7d24',
+            }}
+          />
+          <span>Path Unlocks</span>
         </button>
       )}
 

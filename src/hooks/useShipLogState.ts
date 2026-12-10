@@ -33,6 +33,9 @@ interface PersistedShipLogState {
   visibleCategories: Record<CategoryId, boolean>;
   showLogCounts: boolean;
   spoilerFreeMode: boolean;
+  animatePathUnlocks: boolean;
+  collapsedSections: Record<string, boolean>;
+  expandedEntries: Record<string, boolean>;
   unlockedBullets: UnlockedBulletsMap;
 }
 
@@ -55,6 +58,9 @@ function loadInitialState(): PersistedShipLogState {
     visibleCategories: { ...INITIAL_CATEGORIES },
     showLogCounts: false,
     spoilerFreeMode: false,
+    animatePathUnlocks: false,
+    collapsedSections: {},
+    expandedEntries: {},
     unlockedBullets: {},
   };
 
@@ -85,6 +91,15 @@ function loadInitialState(): PersistedShipLogState {
       visibleCategories: categories,
       showLogCounts: Boolean(parsed.showLogCounts),
       spoilerFreeMode: Boolean(parsed.spoilerFreeMode),
+      animatePathUnlocks: Boolean(parsed.animatePathUnlocks),
+      collapsedSections:
+        parsed.collapsedSections && typeof parsed.collapsedSections === 'object'
+          ? parsed.collapsedSections
+          : {},
+      expandedEntries:
+        parsed.expandedEntries && typeof parsed.expandedEntries === 'object'
+          ? parsed.expandedEntries
+          : {},
       unlockedBullets: sanitizeUnlockedMap(parsed.unlockedBullets),
     };
   } catch {
@@ -148,6 +163,47 @@ export function useShipLogState() {
     setState((prev) => ({ ...prev, spoilerFreeMode: !prev.spoilerFreeMode }));
   }, []);
 
+  const toggleAnimatePathUnlocks = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      animatePathUnlocks: !prev.animatePathUnlocks,
+    }));
+  }, []);
+
+  const setCollapsedSections = useCallback(
+    (
+      updater:
+        | Record<string, boolean>
+        | ((prev: Record<string, boolean>) => Record<string, boolean>)
+    ) => {
+      setState((prev) => ({
+        ...prev,
+        collapsedSections:
+          typeof updater === 'function'
+            ? updater(prev.collapsedSections)
+            : updater,
+      }));
+    },
+    []
+  );
+
+  const setExpandedEntries = useCallback(
+    (
+      updater:
+        | Record<string, boolean>
+        | ((prev: Record<string, boolean>) => Record<string, boolean>)
+    ) => {
+      setState((prev) => ({
+        ...prev,
+        expandedEntries:
+          typeof updater === 'function'
+            ? updater(prev.expandedEntries)
+            : updater,
+      }));
+    },
+    []
+  );
+
   const handleToggleBullet = useCallback(
     (nodeId: string, bulletIndex: number) => {
       setState((prev) => ({
@@ -206,6 +262,7 @@ export function useShipLogState() {
       visibleCategories: { ...INITIAL_CATEGORIES },
       showLogCounts: false,
       spoilerFreeMode: false,
+      animatePathUnlocks: false,
     }));
   }, []);
 
@@ -219,6 +276,9 @@ export function useShipLogState() {
     toggleLogCounts,
     setSpoilerFreeMode,
     toggleSpoilerFreeMode,
+    toggleAnimatePathUnlocks,
+    setCollapsedSections,
+    setExpandedEntries,
     handleToggleBullet,
     handleToggleStep,
     handleSetNodeComplete,

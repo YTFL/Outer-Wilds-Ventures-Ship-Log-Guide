@@ -17,6 +17,11 @@ interface ShipLogGraphProps {
   ty: number;
   showLogCounts: boolean;
   spoilerFreeMode: boolean;
+  animatePathUnlocks: boolean;
+  isCameraAnimating?: boolean;
+  revealedNodeIds: Set<string>;
+  revealedEdgeIds: Set<string>;
+  revealedEndNodeIds: Set<string>;
   selectedDetail: SelectedDetail | null;
   unlockedBullets: UnlockedBulletsMap;
   onPan: (nextTx: number, nextTy: number) => void;
@@ -38,6 +43,11 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
   ty,
   showLogCounts,
   spoilerFreeMode,
+  animatePathUnlocks,
+  isCameraAnimating = false,
+  revealedNodeIds,
+  revealedEdgeIds,
+  revealedEndNodeIds,
   selectedDetail,
   unlockedBullets,
   onPan,
@@ -149,12 +159,14 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
         <defs>
           <pattern
             id="basic-grid"
-            width="40"
-            height="40"
+            x="50%"
+            y="50%"
+            width="80"
+            height="80"
             patternUnits="userSpaceOnUse"
           >
             <path
-              d="M 40 0 L 0 0 0 40"
+              d="M 80 0 L 0 0 0 80"
               fill="none"
               stroke="rgba(88, 120, 182, 0.14)"
               strokeWidth="1"
@@ -165,11 +177,35 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
         {/* Background hit target with basic grid */}
         <rect width="100%" height="100%" fill="#02101b" />
         <rect width="100%" height="100%" fill="url(#basic-grid)" />
+        {/* Center screen crosshair (+) */}
+        <g pointerEvents="none">
+          <line
+            x1="0"
+            y1="50%"
+            x2="100%"
+            y2="50%"
+            stroke="rgba(88, 120, 182, 0.35)"
+            strokeWidth="1.5"
+          />
+          <line
+            x1="50%"
+            y1="0"
+            x2="50%"
+            y2="100%"
+            stroke="rgba(88, 120, 182, 0.35)"
+            strokeWidth="1.5"
+          />
+        </g>
 
         {/* Pan/Zoom Transformed Layer */}
         <g
           ref={transformGroupRef}
           transform={`matrix(${scale}, 0, 0, ${scale}, ${tx}, ${ty})`}
+          style={
+            isCameraAnimating
+              ? { transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)' }
+              : undefined
+          }
         >
           {/* Rumor Edges */}
           {edges.map((edge) => {
@@ -182,6 +218,10 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
             const my = (y1 + y2) / 2;
             const angleDeg =
               (Math.atan2(y1 - y2, x1 - x2) * 180) / Math.PI;
+            const lineLength = Math.hypot(x2 - x1, y2 - y1);
+
+            const isPathUnlocked =
+              !animatePathUnlocks || revealedEdgeIds.has(edge.id);
 
             const isSelected =
               selectedDetail?.kind === 'rumor' &&
@@ -195,6 +235,15 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                     ? 'text-white'
                     : 'text-card-grey hover:text-white'
                 }`}
+                style={
+                  animatePathUnlocks
+                    ? {
+                        opacity: isPathUnlocked ? 1 : 0,
+                        pointerEvents: isPathUnlocked ? 'auto' : 'none',
+                        transition: 'opacity 300ms ease',
+                      }
+                    : undefined
+                }
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -209,6 +258,18 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                   y2={y2}
                   stroke="#02101b"
                   strokeWidth={10}
+                  strokeDasharray={animatePathUnlocks ? lineLength : undefined}
+                  strokeDashoffset={
+                    animatePathUnlocks ? (isPathUnlocked ? 0 : -lineLength) : undefined
+                  }
+                  style={
+                    animatePathUnlocks
+                      ? {
+                          transition:
+                            'stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1)',
+                        }
+                      : undefined
+                  }
                 />
                 {/* Foreground rumor line */}
                 <line
@@ -218,9 +279,32 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                   y2={y2}
                   stroke="currentColor"
                   strokeWidth={5}
+                  strokeDasharray={animatePathUnlocks ? lineLength : undefined}
+                  strokeDashoffset={
+                    animatePathUnlocks ? (isPathUnlocked ? 0 : -lineLength) : undefined
+                  }
+                  style={
+                    animatePathUnlocks
+                      ? {
+                          transition:
+                            'stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1)',
+                        }
+                      : undefined
+                  }
                 />
                 {/* Midpoint chevron arrowheads */}
-                <g transform={`translate(${mx}, ${my}) rotate(${angleDeg})`}>
+                <g
+                  transform={`translate(${mx}, ${my}) rotate(${angleDeg})`}
+                  style={
+                    animatePathUnlocks
+                      ? {
+                          opacity: isPathUnlocked ? 1 : 0,
+                          transition: 'opacity 350ms ease',
+                          transitionDelay: isPathUnlocked ? '250ms' : '0ms',
+                        }
+                      : undefined
+                  }
+                >
                   <svg
                     x={-19.5}
                     y={-14.5}
@@ -259,6 +343,22 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
             const isHighlighted = isSelected || isHovered;
             const progress = getNodeProgress(node, unlockedBullets);
             const hasAnyUnlocked = progress.status !== 'undiscovered';
+
+            const isDiscoveredInPathMode =
+              revealedNodeIds.has(node.id) && hasAnyUnlocked;
+            const isRumoredInPathMode =
+              animatePathUnlocks &&
+              !isDiscoveredInPathMode &&
+              revealedEndNodeIds.has(node.id);
+
+            if (
+              animatePathUnlocks &&
+              !isDiscoveredInPathMode &&
+              !isRumoredInPathMode
+            ) {
+              return null;
+            }
+
             const isRedacted = spoilerFreeMode && !hasAnyUnlocked;
 
             const bgColor = isRedacted
@@ -267,12 +367,7 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                 : '#7f807a'
               : cat.baseColor;
 
-            const statusOutline =
-              progress.status === 'complete'
-                ? '2px solid #68ffac'
-                : progress.status === 'partial'
-                  ? '2px solid #ff7d24'
-                  : '1px solid rgba(255,255,255,0.12)';
+            const statusOutline = '1px solid rgba(255,255,255,0.12)';
 
             return (
               <g
@@ -303,9 +398,11 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                       }
                     }}
                     className={`relative w-full h-full flex flex-col cursor-pointer select-none text-white ${
+                      animatePathUnlocks ? 'animate-node-pop' : ''
+                    } ${
                       isHighlighted
                         ? 'brightness-110'
-                        : !hasAnyUnlocked
+                        : !hasAnyUnlocked && !animatePathUnlocks
                           ? 'opacity-75'
                           : ''
                     }`}
@@ -316,31 +413,29 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                       outline: statusOutline,
                     }}
                   >
-                    {progress.status !== 'undiscovered' && (
+                    {animatePathUnlocks && progress.status === 'partial' && (
                       <span
-                        className={`absolute -top-2 -right-2 z-20 px-1 py-0.5 text-[9px] font-space-mono font-bold leading-none border border-page-bg shadow ${
-                          progress.status === 'complete'
-                            ? 'bg-card-green-hover text-page-bg'
-                            : 'bg-orange text-page-bg'
-                        }`}
+                        title="There's more to explore here"
+                        className="absolute -top-2 -right-2 z-20 px-1.5 py-0.5 text-xs font-space-mono font-bold leading-none border border-page-bg shadow bg-orange text-page-bg"
                       >
-                        {progress.status === 'complete'
-                          ? '✓'
-                          : `${progress.unlockedCount}/${progress.totalCount}`}
+                        *
                       </span>
                     )}
                     {/* Card Title (top) */}
-                    <div className="flex-1 flex items-center justify-center px-1">
+                    <div className="flex-1 min-h-0 flex items-center justify-center px-1">
                       <h1
-                        className={`text-center font-bold leading-tight card-title-render ${
+                        className={`text-center font-bold leading-tight card-title-render line-clamp-2 ${
                           isRedacted
                             ? 'font-flow-block'
                             : 'font-space-mono'
                         }`}
-                        style={{
-                          fontSize: '14px',
-                          lineHeight: '17.5px',
-                        }}
+                        style={
+                          node.title.length > 24
+                            ? { fontSize: '10.5px', lineHeight: '13px' }
+                            : node.title.length > 16
+                              ? { fontSize: '12px', lineHeight: '14.5px' }
+                              : { fontSize: '14px', lineHeight: '17.5px' }
+                        }
                       >
                         {node.title}
                       </h1>
@@ -353,18 +448,25 @@ export const ShipLogGraph: React.FC<ShipLogGraphProps> = ({
                         width: 106,
                         height: 106,
                         backgroundImage:
-                          !isRedacted && node.imageUrl
+                          !isRedacted && !isRumoredInPathMode && node.imageUrl
                             ? `url("${node.imageUrl}")`
                             : undefined,
                       }}
                     >
-                      {!isRedacted && !node.imageUrl && (
-                        <NodeGlyph
-                          type={node.glyph}
-                          accentColor={
-                            isHighlighted ? cat.hoverColor : cat.baseColor
-                          }
-                        />
+                      {isRumoredInPathMode ? (
+                        <span className="font-space-mono text-5xl font-normal text-orange leading-none select-none">
+                          ?
+                        </span>
+                      ) : (
+                        !isRedacted &&
+                        !node.imageUrl && (
+                          <NodeGlyph
+                            type={node.glyph}
+                            accentColor={
+                              isHighlighted ? cat.hoverColor : cat.baseColor
+                            }
+                          />
+                        )
                       )}
 
                       {showLogCounts && (
