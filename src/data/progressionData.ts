@@ -1,9 +1,6 @@
 import type { ProgressionStep } from '../types/shipLog';
 
 export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
-  // =========================================================================
-  // ACT 1 — Launching & First Leads (Timber Hearth & The Attlerock)
-  // =========================================================================
   {
     stepId: 'zero-g-cave-64-visit-1',
     tab: 'base',
@@ -82,7 +79,6 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     actionableInstructions:
       'Follow the harmonica signal back to Timber Hearth’s impact crater. Speak with Tektite, aim your Signalscope into the crashed bramble seed to confirm Feldspar’s harmonica, and launch your Little Scout straight into the seed’s glowing opening to photograph the impossible space inside.',
   },
-
   {
     stepId: 'gabbro-s-island-24-visit-1',
     tab: 'base',
@@ -96,10 +92,6 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     actionableInstructions:
       'Fly to Giant’s Deep and track the flute signal to Gabbro’s Island. Speak with Gabbro in their hammock and ask about the Nomai statue they found on Statue Island and the bright flash seen in Giant’s Deep’s orbit at the start of every loop.',
   },
-
-  // =========================================================================
-  // ACT 2 — Tracing the Travelers & Early Nomai Ruins
-  // =========================================================================
   {
     stepId: 'gabbro-s-island-24-visit-2',
     tab: 'base',
@@ -166,58 +158,6 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
       'Land on the large industrial Construction Yard island on Giant’s Deep. Translate the Nomai computer, read the wall writings about putting the Orbital Probe Cannon on indefinite hiatus (yet noting a recent launch), and place the projection stone in the pool.',
   },
   {
-    stepId: 'chert-s-camp-36-visit-1',
-    tab: 'base',
-    act: 2,
-    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
-    nodeId: 'chert-s-camp-36',
-    stepTitle: 'Chert’s Camp (Visit 1: Early Loop Supernovae)',
-    timingTag: 'Early Loop (0–11m)',
-    specificBulletsUnlocked: [0, 1],
-    prerequisites: ['lunar-lookout-9-visit-1'],
-    actionableInstructions:
-      'Fly to Ember Twin’s north pole early in a loop and follow the drum beat to Chert’s Camp. Exhaust Chert’s early-loop dialogue about unusual supernovae, the red light beam on the southern hemisphere, and underground Nomai shelters.',
-  },
-  {
-    stepId: 'escape-pod-2-39-visit-1',
-    tab: 'base',
-    act: 2,
-    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
-    nodeId: 'escape-pod-2-39',
-    stepTitle: 'Escape Pod 2 on Ember Twin',
-    timingTag: 'Early Loop',
-    specificBulletsUnlocked: [0, 1],
-    prerequisites: ['chert-s-camp-36-visit-1'],
-    actionableInstructions:
-      'Follow the Distress Beacon signal (or Chert’s tip) to the glowing beam at Ember Twin’s southern hemisphere. Read the crash recorder inside Escape Pod 2 before sand fills the lower tunnel, then open the hatch into the caves below.',
-  },
-  {
-    stepId: 'the-sunless-city-32-visit-1',
-    tab: 'base',
-    act: 2,
-    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
-    nodeId: 'the-sunless-city-32',
-    stepTitle: 'The Sunless City',
-    timingTag: 'Early Loop (Before Sand Fills)',
-    specificBulletsUnlocked: [0, 1, 2],
-    prerequisites: ['escape-pod-2-39-visit-1'],
-    actionableInstructions:
-      'Follow the glowing trail markers beneath Escape Pod 2 straight into the Sunless City before rising sand seals the tunnels. Use the central power switch to illuminate all four vertical districts (Eye Shrine, Stepping Stone Cave, Anglerfish Overlook, and High Energy Lab access) and translate the Eye and Sun Station debates.',
-  },
-  {
-    stepId: 'anglerfish-fossil-37-visit-1',
-    tab: 'base',
-    act: 2,
-    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
-    nodeId: 'anglerfish-fossil-37',
-    stepTitle: 'Fossil Fish Cave (Anglerfish Rule)',
-    timingTag: 'Early Loop',
-    specificBulletsUnlocked: [0, 1, 2],
-    prerequisites: ['the-sunless-city-32-visit-1'],
-    actionableInstructions:
-      'From the Sunless City’s Anglerfish Overlook, fire your Little Scout into the small hole leading to the fossil to light up the cavern, or use the hidden passage from Stepping Stone Cave (follow the wall path on the right side of the lit fossil). Read all scrolls and children’s game notes to learn that anglerfish are blind.',
-  },
-  {
     stepId: 'riebeck-s-camp-12-visit-1',
     tab: 'base',
     act: 2,
@@ -229,6 +169,84 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     prerequisites: ['eye-signal-locator-16-visit-1'],
     actionableInstructions:
       'Fly to Brittle Hollow and follow the banjo signal below the crust to the Crossroads (near the south pole tractor beam or central crater drop). Talk to Riebeck about the inaccessible surface entrance to the Southern Observatory and their archaeological work.',
+  },
+  {
+    stepId: 'southern-observatory-19-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'southern-observatory-19',
+    stepTitle: 'Southern Observatory',
+    timingTag: 'Early/Mid Loop',
+    specificBulletsUnlocked: [0, 1, 2, 3],
+    prerequisites: ['riebeck-s-camp-12-visit-1', 'eye-signal-locator-16-visit-1'],
+    actionableInstructions:
+      'Enter Brittle Hollow beneath the crust via the path starting near the Gravity Cannon or Tower of Quantum Knowledge, and follow the blue gravity crystals along the inner walls to the Southern Observatory at the south pole. Read the upper-floor scrolls detailing the decision to build a deep-space probe cannon around Giant’s Deep.',
+  },
+  {
+    stepId: 'tornado-simulation-65-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'tornado-simulation-65',
+    stepTitle: 'Cyclone Model in Southern Observatory',
+    timingTag: 'Any Loop',
+    specificBulletsUnlocked: [0, 1],
+    prerequisites: ['southern-observatory-19-visit-1'],
+    actionableInstructions:
+      'On the ground floor of the Southern Observatory, read the Nomai text beside the two animated cyclone holograms to learn that rare counterclockwise tornadoes push objects below Giant’s Deep’s ocean current.',
+  },
+  {
+    stepId: 'orbital-probe-cannon-1-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'orbital-probe-cannon-1',
+    stepTitle: 'Orbital Probe Cannon Hub',
+    timingTag: 'Any Loop',
+    specificBulletsUnlocked: [0, 1, 2],
+    prerequisites: ['construction-yard-27-visit-1', 'southern-observatory-19-visit-1'],
+    actionableInstructions:
+      'Fly straight to the bright blue explosion in orbit around Giant’s Deep and spacewalk into the intact central hub of the shattered Orbital Probe Cannon. Read the logs showing it was pushed beyond maximum power.',
+  },
+  {
+    stepId: 'control-module-60-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'control-module-60',
+    stepTitle: 'OPC Control Module',
+    timingTag: 'Any Loop',
+    specificBulletsUnlocked: [0, 1],
+    prerequisites: ['orbital-probe-cannon-1-visit-1'],
+    actionableInstructions:
+      'From the Orbital Probe Cannon hub, swim through the intact glowing blue accessway into the Control Module. Read the consoles confirming a launch request from the Ash Twin Project and damage across the other modules.',
+  },
+  {
+    stepId: 'launch-module-62-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'launch-module-62',
+    stepTitle: 'OPC Launch Module',
+    timingTag: 'Any Loop',
+    specificBulletsUnlocked: [0, 1, 2],
+    prerequisites: ['orbital-probe-cannon-1-visit-1'],
+    actionableInstructions:
+      'Exit outside the Orbital Probe Cannon and fly into the broken hull opening of the damaged Launch Module. Read Mallow and Privet’s debate on the wall and inspect the projection pool showing the third module sunk beneath Giant’s Deep.',
+  },
+  {
+    stepId: 'the-hanging-city-41-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'the-hanging-city-41',
+    stepTitle: 'The Hanging City',
+    timingTag: 'Early/Mid Loop',
+    specificBulletsUnlocked: [0, 1, 2, 3],
+    prerequisites: ['northern-glacier-15-visit-1'],
+    actionableInstructions:
+      'Descend the gravity-crystal stairwell beneath the Northern Glacier into the Hanging City. Explore all four districts (including the Meltwater District switch that raises the Black Hole Forge, the School District, and the Eye Shrine District) and read the warp core debates.',
   },
   {
     stepId: 'escape-pod-1-44-visit-1',
@@ -309,22 +327,122 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
       'Fly to Brittle Hollow’s snowy north pole and enter the uniquely shaped Nomai ruin. Read the wall texts inside about recreating warp technology from the White Hole Station and sightings of a phantom moon.',
   },
   {
-    stepId: 'the-hanging-city-41-visit-1',
+    stepId: 'chert-s-camp-36-visit-1',
     tab: 'base',
     act: 2,
     actTitle: 'Tracing the Travelers & Early Nomai Ruins',
-    nodeId: 'the-hanging-city-41',
-    stepTitle: 'The Hanging City',
-    timingTag: 'Early/Mid Loop',
+    nodeId: 'chert-s-camp-36',
+    stepTitle: 'Chert’s Camp (Visit 1: Early Loop Supernovae)',
+    timingTag: 'Early Loop (0–11m)',
+    specificBulletsUnlocked: [0, 1],
+    prerequisites: ['lunar-lookout-9-visit-1'],
+    actionableInstructions:
+      'Fly to Ember Twin’s north pole early in a loop and follow the drum beat to Chert’s Camp. Exhaust Chert’s early-loop dialogue about unusual supernovae, the red light beam on the southern hemisphere, and underground Nomai shelters.',
+  },
+  {
+    stepId: 'escape-pod-2-39-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'escape-pod-2-39',
+    stepTitle: 'Escape Pod 2 on Ember Twin',
+    timingTag: 'Early Loop',
+    specificBulletsUnlocked: [0, 1],
+    prerequisites: ['chert-s-camp-36-visit-1'],
+    actionableInstructions:
+      'Follow the Distress Beacon signal (or Chert’s tip) to the glowing beam at Ember Twin’s southern hemisphere. Read the crash recorder inside Escape Pod 2 before sand fills the lower tunnel, then open the hatch into the caves below.',
+  },
+  {
+    stepId: 'the-sunless-city-32-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'the-sunless-city-32',
+    stepTitle: 'The Sunless City',
+    timingTag: 'Early Loop (Before Sand Fills)',
+    specificBulletsUnlocked: [0, 1, 2],
+    prerequisites: ['escape-pod-2-39-visit-1'],
+    actionableInstructions:
+      'Follow the glowing trail markers beneath Escape Pod 2 straight into the Sunless City before rising sand seals the tunnels. Use the central power switch to illuminate all four vertical districts (Eye Shrine, Stepping Stone Cave, Anglerfish Overlook, and High Energy Lab access) and translate the Eye and Sun Station debates.',
+  },
+  {
+    stepId: 'anglerfish-fossil-37-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'anglerfish-fossil-37',
+    stepTitle: 'Fossil Fish Cave (Anglerfish Rule)',
+    timingTag: 'Early Loop',
+    specificBulletsUnlocked: [0, 1, 2],
+    prerequisites: ['the-sunless-city-32-visit-1'],
+    actionableInstructions:
+      'From the Sunless City’s Anglerfish Overlook, fire your Little Scout into the small hole leading to the fossil to light up the cavern, or use the hidden passage from Stepping Stone Cave (follow the wall path on the right side of the lit fossil). Read all scrolls and children’s game notes to learn that anglerfish are blind.',
+  },
+  {
+    stepId: 'feldspar-s-camp-23-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'feldspar-s-camp-23',
+    stepTitle: 'Feldspar’s Camp in Dark Bramble',
+    timingTag: 'Any Loop',
+    specificBulletsUnlocked: [0, 1, 2],
+    prerequisites: ['dark-bramble-seed-11-visit-1', 'anglerfish-fossil-37-visit-1', 'bramble-island-30-visit-1'],
+    actionableInstructions:
+      'Enter Dark Bramble and tune your Signalscope to the harmonica. Because anglerfish are blind, drift silently without firing thrusters when passing near them. Follow the harmonica into the giant anglerfish skeleton to talk to Feldspar, then exit out the tail end toward the flickering light.',
+  },
+  {
+    stepId: 'frozen-jellyfish-26-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'frozen-jellyfish-26',
+    stepTitle: 'Frozen Jellyfish in Hollow Vine',
+    timingTag: 'Any Loop',
+    specificBulletsUnlocked: [0, 1, 2],
+    prerequisites: ['feldspar-s-camp-23-visit-1'],
+    actionableInstructions:
+      'Follow the flickering light behind Feldspar’s skeleton into the hollow vine. Jet past the bramble interior to the frozen jellyfish, crawl inside its lower bell cavity, and read all three of Feldspar’s notes about electrical insulation.',
+  },
+  {
+    stepId: 'ocean-depths-31-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'ocean-depths-31',
+    stepTitle: 'Giant’s Deep Ocean Depths',
+    timingTag: 'Any Loop',
+    specificBulletsUnlocked: [0, 1],
+    prerequisites: ['tornado-simulation-65-visit-1', 'frozen-jellyfish-26-visit-1'],
+    actionableInstructions:
+      'On Giant’s Deep, fly into a counterclockwise-spinning tornado to plunge beneath the strong ocean current. Leave your ship outside the electrified core, wait for a glowing jellyfish to descend, swim up into its insulated bell cavity (avoiding tentacles), and ride it through the electric barrier to the coral core.',
+  },
+  {
+    stepId: 'probe-tracking-module-61-visit-1',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'probe-tracking-module-61',
+    stepTitle: 'Probe Tracking Module & Eye Coordinates',
+    timingTag: 'Any Loop',
     specificBulletsUnlocked: [0, 1, 2, 3],
+    prerequisites: ['ocean-depths-31-visit-1', 'launch-module-62-visit-1'],
+    actionableInstructions:
+      'Swim into the sunken Probe Tracking Module tangled in the core’s coral. Read all projection pedestals and wall consoles to learn over 9 million probes launched, inspect the statue recording data to Ash Twin, and uncover the 3-symbol Eye of the universe coordinates from probe #9,318,054.',
+  },
+  {
+    stepId: 'quantum-shard-63-visit-1',
+    tab: 'base',
+    act: 3,
+    actTitle: 'Mastering the Quantum & Planetary Mysteries',
+    nodeId: 'quantum-shard-63',
+    stepTitle: 'Brittle Hollow Quantum Shard',
+    timingTag: 'Any Loop',
+    specificBulletsUnlocked: [0, 1, 2],
     prerequisites: ['northern-glacier-15-visit-1'],
     actionableInstructions:
-      'Descend the gravity-crystal stairwell beneath the Northern Glacier into the Hanging City. Explore all four districts (including the Meltwater District switch that raises the Black Hole Forge, the School District, and the Eye Shrine District) and read the warp core debates.',
+      'Follow the Quantum Fluctuations signal to the crystal crater on Brittle Hollow’s surface near the Gravity Cannon/northern hemisphere. Read the Nomai recordings around the wandering shard linking it to the Quantum Moon and other planetary shards.',
   },
-
-  // =========================================================================
-  // ACT 3 — Mastering the Quantum & Planetary Mysteries
-  // =========================================================================
   {
     stepId: 'quantum-grove-13-visit-1',
     tab: 'base',
@@ -337,19 +455,6 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     prerequisites: ['village-18-visit-1'],
     actionableInstructions:
       'Before leaving Timber Hearth (or right after lifting off), follow the Quantum Fluctuations signal to the crater grove near the Village. Look away and back to observe the wandering Quantum Shard, and read the poem carved into the tree beside the shard.',
-  },
-  {
-    stepId: 'quantum-shard-63-visit-1',
-    tab: 'base',
-    act: 3,
-    actTitle: 'Mastering the Quantum & Planetary Mysteries',
-    nodeId: 'quantum-shard-63',
-    stepTitle: 'Brittle Hollow Quantum Shard',
-    timingTag: 'Any Loop',
-    specificBulletsUnlocked: [0, 1, 2],
-    prerequisites: ['quantum-grove-13-visit-1', 'northern-glacier-15-visit-1'],
-    actionableInstructions:
-      'Follow the Quantum Fluctuations signal to the crystal crater on Brittle Hollow’s surface near the Gravity Cannon/northern hemisphere. Read the Nomai recordings around the wandering shard linking it to the Quantum Moon and other planetary shards.',
   },
   {
     stepId: 'tower-of-quantum-trials-7-visit-1',
@@ -487,127 +592,6 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
       'Step out of the shrine at the Sixth Location’s north pole and walk up to the giant vortex sky to meet Solanum. Exhaust all 6 unique stone pairings on her pedestal (combining Me, You, Eye, Quantum Moon, Conscious Observer, and Explain stones) before leaving.',
   },
   {
-    stepId: 'southern-observatory-19-visit-1',
-    tab: 'base',
-    act: 3,
-    actTitle: 'Mastering the Quantum & Planetary Mysteries',
-    nodeId: 'southern-observatory-19',
-    stepTitle: 'Southern Observatory',
-    timingTag: 'Early/Mid Loop',
-    specificBulletsUnlocked: [0, 1, 2, 3],
-    prerequisites: ['riebeck-s-camp-12-visit-1', 'eye-signal-locator-16-visit-1'],
-    actionableInstructions:
-      'Enter Brittle Hollow beneath the crust via the path starting near the Gravity Cannon or Tower of Quantum Knowledge, and follow the blue gravity crystals along the inner walls to the Southern Observatory at the south pole. Read the upper-floor scrolls detailing the decision to build a deep-space probe cannon around Giant’s Deep.',
-  },
-  {
-    stepId: 'tornado-simulation-65-visit-1',
-    tab: 'base',
-    act: 3,
-    actTitle: 'Mastering the Quantum & Planetary Mysteries',
-    nodeId: 'tornado-simulation-65',
-    stepTitle: 'Cyclone Model in Southern Observatory',
-    timingTag: 'Any Loop',
-    specificBulletsUnlocked: [0, 1],
-    prerequisites: ['southern-observatory-19-visit-1'],
-    actionableInstructions:
-      'On the ground floor of the Southern Observatory, read the Nomai text beside the two animated cyclone holograms to learn that rare counterclockwise tornadoes push objects below Giant’s Deep’s ocean current.',
-  },
-  {
-    stepId: 'orbital-probe-cannon-1-visit-1',
-    tab: 'base',
-    act: 3,
-    actTitle: 'Mastering the Quantum & Planetary Mysteries',
-    nodeId: 'orbital-probe-cannon-1',
-    stepTitle: 'Orbital Probe Cannon Hub',
-    timingTag: 'Any Loop',
-    specificBulletsUnlocked: [0, 1, 2],
-    prerequisites: ['construction-yard-27-visit-1', 'southern-observatory-19-visit-1'],
-    actionableInstructions:
-      'Fly straight to the bright blue explosion in orbit around Giant’s Deep and spacewalk into the intact central hub of the shattered Orbital Probe Cannon. Read the logs showing it was pushed beyond maximum power.',
-  },
-  {
-    stepId: 'control-module-60-visit-1',
-    tab: 'base',
-    act: 3,
-    actTitle: 'Mastering the Quantum & Planetary Mysteries',
-    nodeId: 'control-module-60',
-    stepTitle: 'OPC Control Module',
-    timingTag: 'Any Loop',
-    specificBulletsUnlocked: [0, 1],
-    prerequisites: ['orbital-probe-cannon-1-visit-1'],
-    actionableInstructions:
-      'From the Orbital Probe Cannon hub, swim through the intact glowing blue accessway into the Control Module. Read the consoles confirming a launch request from the Ash Twin Project and damage across the other modules.',
-  },
-  {
-    stepId: 'launch-module-62-visit-1',
-    tab: 'base',
-    act: 3,
-    actTitle: 'Mastering the Quantum & Planetary Mysteries',
-    nodeId: 'launch-module-62',
-    stepTitle: 'OPC Launch Module',
-    timingTag: 'Any Loop',
-    specificBulletsUnlocked: [0, 1, 2],
-    prerequisites: ['orbital-probe-cannon-1-visit-1'],
-    actionableInstructions:
-      'Exit outside the Orbital Probe Cannon and fly into the broken hull opening of the damaged Launch Module. Read Mallow and Privet’s debate on the wall and inspect the projection pool showing the third module sunk beneath Giant’s Deep.',
-  },
-  {
-    stepId: 'feldspar-s-camp-23-visit-1',
-    tab: 'base',
-    act: 3,
-    actTitle: 'Mastering the Quantum & Planetary Mysteries',
-    nodeId: 'feldspar-s-camp-23',
-    stepTitle: 'Feldspar’s Camp in Dark Bramble',
-    timingTag: 'Any Loop',
-    specificBulletsUnlocked: [0, 1, 2],
-    prerequisites: ['dark-bramble-seed-11-visit-1', 'anglerfish-fossil-37-visit-1', 'bramble-island-30-visit-1'],
-    actionableInstructions:
-      'Enter Dark Bramble and tune your Signalscope to the harmonica. Because anglerfish are blind, drift silently without firing thrusters when passing near them. Follow the harmonica into the giant anglerfish skeleton to talk to Feldspar, then exit out the tail end toward the flickering light.',
-  },
-  {
-    stepId: 'frozen-jellyfish-26-visit-1',
-    tab: 'base',
-    act: 3,
-    actTitle: 'Mastering the Quantum & Planetary Mysteries',
-    nodeId: 'frozen-jellyfish-26',
-    stepTitle: 'Frozen Jellyfish in Hollow Vine',
-    timingTag: 'Any Loop',
-    specificBulletsUnlocked: [0, 1, 2],
-    prerequisites: ['feldspar-s-camp-23-visit-1'],
-    actionableInstructions:
-      'Follow the flickering light behind Feldspar’s skeleton into the hollow vine. Jet past the bramble interior to the frozen jellyfish, crawl inside its lower bell cavity, and read all three of Feldspar’s notes about electrical insulation.',
-  },
-  {
-    stepId: 'ocean-depths-31-visit-1',
-    tab: 'base',
-    act: 3,
-    actTitle: 'Mastering the Quantum & Planetary Mysteries',
-    nodeId: 'ocean-depths-31',
-    stepTitle: 'Giant’s Deep Ocean Depths',
-    timingTag: 'Any Loop',
-    specificBulletsUnlocked: [0, 1],
-    prerequisites: ['tornado-simulation-65-visit-1', 'frozen-jellyfish-26-visit-1'],
-    actionableInstructions:
-      'On Giant’s Deep, fly into a counterclockwise-spinning tornado to plunge beneath the strong ocean current. Leave your ship outside the electrified core, wait for a glowing jellyfish to descend, swim up into its insulated bell cavity (avoiding tentacles), and ride it through the electric barrier to the coral core.',
-  },
-  {
-    stepId: 'probe-tracking-module-61-visit-1',
-    tab: 'base',
-    act: 3,
-    actTitle: 'Mastering the Quantum & Planetary Mysteries',
-    nodeId: 'probe-tracking-module-61',
-    stepTitle: 'Probe Tracking Module & Eye Coordinates',
-    timingTag: 'Any Loop',
-    specificBulletsUnlocked: [0, 1, 2, 3],
-    prerequisites: ['ocean-depths-31-visit-1', 'launch-module-62-visit-1'],
-    actionableInstructions:
-      'Swim into the sunken Probe Tracking Module tangled in the core’s coral. Read all projection pedestals and wall consoles to learn over 9 million probes launched, inspect the statue recording data to Ash Twin, and uncover the 3-symbol Eye of the universe coordinates from probe #9,318,054.',
-  },
-
-  // =========================================================================
-  // ACT 4 — Uncovering the Ash Twin Project, Sun Station & Fate of the Nomai
-  // =========================================================================
-  {
     stepId: 'white-hole-station-21-visit-1',
     tab: 'base',
     act: 4,
@@ -712,6 +696,23 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
       'Inside the Black Hole Forge, examine the diagram and scroll explaining the 5-degree warp alignment window (giving a brief multi-second window to step onto an active pad).',
   },
   {
+    stepId: 'ash-twin-project-2-visit-1',
+    tab: 'base',
+    act: 4,
+    actTitle: 'Uncovering the Ash Twin Project, Sun Station & Fate of the Nomai',
+    nodeId: 'ash-twin-project-2',
+    stepTitle: 'Ash Twin Project Core (Visit 1: Lore & Time Loop)',
+    timingTag: 'Mid/Late Loop (~7m+, As Sand Clears)',
+    specificBulletsUnlocked: [0, 1, 2, 3],
+    prerequisites: [
+      'black-hole-forge-33-visit-1',
+      'alignment-angle-diagram-68-visit-1',
+      'volcanic-testing-site-35-visit-1',
+    ],
+    actionableInstructions:
+      'Wait on Ash Twin for the sand column to clear the twin-bridge towers (~7 minutes in). Enter the broken-roofed Ash Twin tower, shelter in the alcove until the sand column passes overhead (the shared alignment point with Ember Twin), and dash onto the warp pad. Inside the ATP core, read every glowing wall and mask log to learn how the 22-minute time loop works and why the Sun Station was built—leave the Advanced Warp Core in place for now.',
+  },
+  {
     stepId: 'sun-station-28-visit-1',
     tab: 'base',
     act: 4,
@@ -776,10 +777,6 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     actionableInstructions:
       'Visit the Gravity Cannon on Ember Twin and slide the control ball to recall Clary’s Nomai shuttle home from the Interloper.',
   },
-
-  // =========================================================================
-  // ACT 5 — Final Convergence (The Vessel & Ash Twin Project Core)
-  // =========================================================================
   {
     stepId: 'escape-pod-3-47-visit-1',
     tab: 'base',
@@ -820,22 +817,17 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
       'Follow your Little Scout’s duplicate signal inside the red Dark Bramble node (enter at coasting speed and stay completely silent past the three anglerfish guarding the eggs, then head for the red seed). Inspect the dead warp core on the bridge, translate both outgoing/incoming Nomai message walls, and drop down the stairs beneath the bridge to trigger the broken recorder with the original Eye signal log.',
   },
   {
-    stepId: 'ash-twin-project-2-visit-1',
+    stepId: 'ash-twin-project-2-visit-2',
     tab: 'base',
     act: 5,
     actTitle: 'Final Convergence',
     nodeId: 'ash-twin-project-2',
-    stepTitle: 'Ash Twin Project Core',
-    timingTag: 'Mid/Late Loop (~7m+, As Sand Clears)',
-    specificBulletsUnlocked: [0, 1, 2, 3, 4],
-    prerequisites: [
-      'black-hole-forge-33-visit-1',
-      'alignment-angle-diagram-68-visit-1',
-      'volcanic-testing-site-35-visit-1',
-      'the-vessel-5-visit-1',
-    ],
+    stepTitle: 'Ash Twin Project Core (Visit 2: Extract Warp Core)',
+    timingTag: 'Final Loop (~7m+, As Sand Clears)',
+    specificBulletsUnlocked: [4],
+    prerequisites: ['ash-twin-project-2-visit-1', 'the-vessel-5-visit-1'],
     actionableInstructions:
-      'Wait on Ash Twin for the sand column to clear the twin-bridge towers (~7 minutes in). Enter the broken-roofed Ash Twin tower, shelter in the alcove until the sand column passes overhead (the shared alignment point with Ember Twin), and dash onto the warp pad. Inside the ATP core, read every glowing wall and mask log, then open the central casing to inspect—and extract—the Advanced Warp Core.',
+      'Return to the Ash Twin Project core after inspecting The Vessel’s dead warp core. Open the central casing and extract the live Advanced Warp Core—disabling the 22-minute time loop for your final run.',
   },
   {
     stepId: 'the-vessel-5-visit-2',
@@ -846,7 +838,7 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     stepTitle: 'The Vessel (Visit 2: Endgame Execution)',
     timingTag: 'Final Loop (Time-Sensitive)',
     specificBulletsUnlocked: [2],
-    prerequisites: ['the-vessel-5-visit-1', 'ash-twin-project-2-visit-1'],
+    prerequisites: ['the-vessel-5-visit-1', 'ash-twin-project-2-visit-2'],
     actionableInstructions:
       'Carrying the live Advanced Warp Core from the Ash Twin Project (time loop now disabled), fly swiftly into Dark Bramble, mark The Vessel on your ship log HUD, drift silently past the red-node anglerfish, and slot the live core into the Vessel’s bridge. Activate the newly raised three-sided pillar, enter the Eye of the universe coordinates from the Probe Tracking Module, and flip the warp switch.',
   },
