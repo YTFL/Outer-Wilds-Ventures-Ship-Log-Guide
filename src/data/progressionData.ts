@@ -100,10 +100,10 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     nodeId: 'gabbro-s-island-24',
     stepTitle: 'Gabbro’s Island (Visit 2: Time Loop Realization)',
     timingTag: 'Loop 2+ (After First Death)',
-    specificBulletsUnlocked: [2, 3],
+    specificBulletsUnlocked: [2],
     prerequisites: ['gabbro-s-island-24-visit-1'],
     actionableInstructions:
-      'Return to Gabbro on Giant’s Deep on your second loop or later (after experiencing at least one death/supernova). Ask Gabbro about dying and the time loop to unlock the remaining dialogue logs—and ask how they stay so calm to learn meditation.',
+      'Return to Gabbro on Giant’s Deep on your second loop or later (after experiencing at least one death/supernova). Ask Gabbro about dying and the time loop to log your shared awareness.',
   },
   {
     stepId: 'statue-island-25-visit-1',
@@ -156,6 +156,19 @@ export const BASE_GAME_PROGRESSION: ProgressionStep[] = [
     prerequisites: ['gabbro-s-island-24-visit-1'],
     actionableInstructions:
       'Land on the large industrial Construction Yard island on Giant’s Deep. Translate the Nomai computer, read the wall writings about putting the Orbital Probe Cannon on indefinite hiatus (yet noting a recent launch), and place the projection stone in the pool.',
+  },
+  {
+    stepId: 'gabbro-s-island-24-visit-3',
+    tab: 'base',
+    act: 2,
+    actTitle: 'Tracing the Travelers & Early Nomai Ruins',
+    nodeId: 'gabbro-s-island-24',
+    stepTitle: 'Gabbro’s Island (Visit 3: Meditation & Loop Awareness)',
+    timingTag: 'Loop 3+ (Before Leaving Giant’s Deep)',
+    specificBulletsUnlocked: [3],
+    prerequisites: ['gabbro-s-island-24-visit-2', 'construction-yard-27-visit-1'],
+    actionableInstructions:
+      'Before leaving Giant’s Deep (on Loop 3 or later), swing back to Gabbro’s Island and speak with Gabbro again. Ask how they stay so calm to unlock the Meditate until next loop ability and log that you and Gabbro are the only ones aware of the time loop.',
   },
   {
     stepId: 'riebeck-s-camp-12-visit-1',
